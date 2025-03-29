@@ -4,105 +4,164 @@ import json
 import hmac, hashlib
 import urllib3, certifi
 
+import logging
+from dotenv import load_dotenv
+
 from binance_api.errors import APIError
 
-from dotenv import load_dotenv
 load_dotenv()
+logging.basicConfig(level=logging.INFO)
 
 
 class Binance(object):
-    """Sign and submit requests to Binance API.
-
-    Parameters
-    ----------
-    object : _type_
-        _description_
-
-    Returns
-    -------
-    _type_
-        _description_
     """
-    BASE_ENDPOINT = os.getenv('BINANCE_API_ENDPOINT')
-    API = os.getenv('BINANCE_API')
-    SAPI = os.getenv('BINANCE_SAPI')
+    A class to interact with the Binance API.
 
-    connect_timeout = os.getenv('URL_CONNECT_TIMEOUT', 1)
-    read_timeout = os.getenv('URL_READ_TIMEOUT', 4)
+    This class provides methods to construct and send HTTP requests to the Binance API,
+    handle responses, and manage API keys and signatures for secure communication.
 
-    HTTP = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs=certifi.where())
-    TIMEOUT = urllib3.Timeout(connect=connect_timeout, read=read_timeout)
+    Attributes
+    ----------
+    BASE_URL : str
+        The base URL for the Binance API, loaded from environment variables.
+    API : str
+        The API endpoint for general Binance API requests, loaded from environment variables.
+    SAPI : str
+        The API endpoint for secure Binance API requests, loaded from environment variables.
+    url : str
+        The URL for the current request.
+    rtype : str
+        The request type (e.g., GET, POST) for the current request.
+    payload : str
+        The payload for the current request.
+    _header : dict
+        The headers for the current request.
+    _key : str
+        The public API key, loaded from environment variables.
+    _secret : str
+        The secret API key, loaded from environment variables.
 
-    def __init__(self):
-        """
-        Construct object instance.
-        """
-        self._url = ''
-        self._method = ''
-        self._payload = ''
+    Methods
+    -------
+    __init__():
+        Constructs a Binance object.
+    __str__():
+        Returns a custom string representation of the object.
+    __repr__():
+        Returns a printable representation of the object.
+    signature():
+        Signs the URL for protected API endpoints.
+    submit():
+        Submits an HTTP request to the Binance API and handles the response.
+    """
+    API = os.getenv("BINANCE_API")
+    SAPI = os.getenv("BINANCE_SAPI")
+    BASE_URL = os.getenv("BINANCE_API_BASE_URL")
 
-        self.__header = {}
-        self.__key = os.getenv('BINANCE_PUBLIC_KEY')
-        self.__secret = os.getenv('BINANCE_SECRET_KEY')
+    def __init__(self) -> None:
+        """Constructs a Binance object"""
+        self._url = None
+        self._rtype = None
+        self._payload = None
+        self._header = {}
+        self._key = os.getenv("BINANCE_PUBLIC_KEY")
+        self._secret = os.getenv("BINANCE_SECRET_KEY")
 
-    def __str__(self):
-        """
-        Custom string for an object.
-        """
-        customStr = f"""
-            Method: {self._method}
+    def __str__(self) -> str:
+        """User-friendly output for a Binance object"""
+        return f"""
+            Request Type: {self._rtype}
             Url: {self._url}
             Payload: {self._payload}
         """
 
-        return customStr
-
-    def __repr__(self):
-        """
-        Printable representation of an object.
-        """
-        return f'Binance("{self._method}", "{self._url}", "{self._payload}")'
+    def __repr__(self) -> str:
+        """Developer-friendly representation of a Binance object"""
+        return f"Binance({repr(self._rtype)}, {repr(self._url)}, {repr(self._payload)})"
 
     @property
-    def url(self):
+    def url(self) -> str:
         return self._url
 
-    @property
-    def method(self):
-        return self._method
+    @url.setter
+    def url(self, value: str) -> None:
+        self._url = value
 
     @property
-    def payload(self):
+    def rtype(self) -> str:
+        return self._rtype
+
+    @rtype.setter
+    def rtype(self, value: str) -> str:
+        if value not in ["GET", "POST"]:
+            raise ValueError(f"{value} is not a valid request type")
+        self._rtype = value
+
+    @property
+    def payload(self) -> str:
         return self._payload
 
-    def _signature(self):
-        """
-        Sing url for protected API enpoints.
-        """
-        signature = hmac.new(self.__secret.encode('utf-8'), self._payload.encode('utf-8'), hashlib.sha256).hexdigest()
+    @payload.setter
+    def payload(self, value: str) -> None:
+        self._payload = value
 
-        self._url = self._url + '?' + self._payload + '&signature=' + signature
-        self.__header = {'X-MBX-APIKEY' : self.__key}
-
-    def _submit(self):
+    def signature(self) -> None:
         """
-        Submit request to API.
+        Sign the URL for protected API endpoints.
+
+        This method generates a HMAC SHA256 signature using the secret API key and the payload.
+        It appends the signature to the URL and sets the appropriate headers for the request.
 
         Returns
         -------
-        (int, object)
-
-            >   429 | 418 response (IP limits)
-                response.headers.decode('utf-8')['x-mbx-used-weight' | 'x-mbx-used-weight-1m']
+        None
         """
+        signature = hmac.new(self._secret.encode("utf-8"), self._payload.encode("utf-8"), hashlib.sha256).hexdigest()
+
+        self._url = self._url + "?" + self._payload + "&signature=" + signature
+        self._header = {"X-MBX-APIKEY" : self._key}
+
+    def submit(self) -> tuple:
+        """
+        Submits an HTTP request to the Binance API.
+
+        This method uses the request type, URL, and headers set in the object to make an HTTP request
+        to the Binance API. It handles the response, checking for errors and returning the status and data.
+
+        Returns
+        -------
+        tuple
+            A tuple containing the response status and the data from the API.
+
+        Raises
+        ------
+        ConnectionError
+            If the API connection fails.
+
+        Examples
+        --------
+        >>> binance = Binance()
+        >>> binance.submit()
+        (200, {"data": "example"})
+
+        Error Codes
+        -----------
+        429 | 418 response (IP limits) response.headers.decode("utf-8")["x-mbx-used-weight" | "x-mbx-used-weight-1m"]
+        451 (Eligibility)
+        """
+        http = urllib3.PoolManager(cert_reqs="CERT_REQUIRED", ca_certs=certifi.where())
+        timeout = urllib3.Timeout(connect=os.getenv("URL_CONNECT_TIMEOUT", 1), read=os.getenv("URL_READ_TIMEOUT", 4))
+
         try:
-            response = Binance.HTTP.request(self._method, self._url, headers=self.__header, timeout=Binance.TIMEOUT)
-            data = json.loads(response.data.decode('utf-8'))
+            response = http.request(self._rtype, self._url, headers=self._header, timeout=timeout)
+            data = json.loads(response.data.decode("utf-8"))
 
             if response.status != 200:
-                APIError(response.status, data['msg'])
+                logging.error(f"API Error: {response.status}, {data['msg']}")
+                raise APIError(response.status, data["msg"])
 
             return (response.status, data)
 
         except ConnectionError as e:
-            raise ConnectionError("Network connection failed") from e
+            logging.error("API connection failed", exc_info=True)
+            raise ConnectionError("API connection failed") from e
