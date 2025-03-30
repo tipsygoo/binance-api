@@ -13,7 +13,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 
 
-class Binance(object):
+class Binance:
     """
     A class to interact with the Binance API.
 
@@ -118,7 +118,7 @@ class Binance(object):
         """
         signature = hmac.new(self._secret.encode("utf-8"), self._payload.encode("utf-8"), hashlib.sha256).hexdigest()
 
-        self._url = self._url + "?" + self._payload + "&signature=" + signature
+        self._url = f"{self._url}?{self._payload}&signature={signature}"
         self._header = {"X-MBX-APIKEY" : self._key}
 
     def submit(self) -> tuple:
