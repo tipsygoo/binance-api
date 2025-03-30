@@ -5,7 +5,7 @@ from unittest.mock import patch, MagicMock
 from binance_api.binance.spot_trading.exchange import Exchange
 from binance_api.errors import APIError
 
-#TODO: Understand unit testing code, how this is evaluating the API calls? Understand how to use it for mocking order's reponses.
+
 class TestExchange:
     """Test suite for the Exchange class."""
 
