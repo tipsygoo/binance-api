@@ -186,10 +186,14 @@ class Market(Binance):
         limit : int, optional
             The number of klines to retrieve. Default is 500; maximum is 1000.
 
-        Returns
-        -------
-        tuple
-            A tuple containing the HTTP status code and the JSON response from the Binance API.
+        API Notes
+        ---------
+        If startTime and endTime are not sent, the most recent klines are returned.
+        Supported values for timeZone:
+        Hours and minutes (e.g. -1:00, 05:45)
+        Only hours (e.g. 0, 8, 4)
+        Accepted range is strictly [-12:00 to +14:00] inclusive.
+        Note that startTime and endTime are always interpreted in UTC, regardless of timeZone.
 
         Supported kline intervals (case-sensitive):
 
@@ -201,14 +205,10 @@ class Market(Binance):
         weeks	1w
         months	1M
 
-        API Notes
-        ---------
-        If startTime and endTime are not sent, the most recent klines are returned.
-        Supported values for timeZone:
-        Hours and minutes (e.g. -1:00, 05:45)
-        Only hours (e.g. 0, 8, 4)
-        Accepted range is strictly [-12:00 to +14:00] inclusive.
-        Note that startTime and endTime are always interpreted in UTC, regardless of timeZone.
+        Returns
+        -------
+        tuple
+            A tuple containing the HTTP status code and the JSON response from the Binance API.
 
         Examples
         --------
