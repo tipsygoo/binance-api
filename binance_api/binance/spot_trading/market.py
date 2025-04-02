@@ -60,7 +60,7 @@ class Market(Binance):
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/depth?symbol={symbol}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
   
@@ -89,7 +89,7 @@ class Market(Binance):
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/trades?symbol={symbol}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -122,7 +122,7 @@ class Market(Binance):
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/historicalTrades?symbol={symbol}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
         inst.url = inst.url if not fromId else f"{inst.url}&fromId={str(fromId)}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -162,7 +162,7 @@ class Market(Binance):
         inst.url = inst.url if not startTime else f"{inst.url}&startTime={str(startTime)}"
         inst.url = inst.url if not endTime else f"{inst.url}&endTime={str(endTime)}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -221,8 +221,7 @@ class Market(Binance):
         inst.url = inst.url if not endTime else f"{inst.url}&endTime={str(endTime)}"
         inst.url = inst.url if not timeZone else f"{inst.url}&timeZone={str(timeZone)}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
-
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -264,8 +263,7 @@ class Market(Binance):
         inst.url = inst.url if not endTime else f"{inst.url}&endTime={str(endTime)}"
         inst.url = inst.url if not timeZone else f"{inst.url}&timeZone={str(timeZone)}"
         inst.url = inst.url if not limit else f"{inst.url}&limit={str(limit)}"
-
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -291,7 +289,7 @@ class Market(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/avgPrice?symbol={symbol}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -328,8 +326,7 @@ class Market(Binance):
         inst.url = inst.url if not all([symbol, symbols]) else f"{inst.url}?symbols={symbols}"
         inst.url = inst.url if not (responseType and any([symbol, symbols])) else f"{inst.url}&type={responseType}"
         inst.url = inst.url if not (responseType and not any([symbol, symbols])) else f"{inst.url}?type={responseType}"
-
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -370,8 +367,7 @@ class Market(Binance):
         inst.url = inst.url if not (timeZone and not any([symbol, symbols])) else f"{inst.url}?timeZone={str(timeZone)}"
         inst.url = inst.url if not (responseType and any([symbol, symbols, timeZone])) else f"{inst.url}&type={responseType}"
         inst.url = inst.url if not (responseType and not any([symbol, symbols, timeZone])) else f"{inst.url}?type={responseType}"
-
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -406,7 +402,7 @@ class Market(Binance):
         inst.url = inst.url if not (symbol and not symbols) else f"{inst.url}?symbol={symbol}"
         inst.url = inst.url if not (symbols and not symbol) else f"{inst.url}?symbols={symbols}"
         inst.url = inst.url if not all([symbol, symbols]) else f"{inst.url}?symbols={symbols}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -437,7 +433,7 @@ class Market(Binance):
         inst.url = inst.url if not (symbol and not symbols) else f"{inst.url}?symbol={symbol}"
         inst.url = inst.url if not (symbols and not symbol) else f"{inst.url}?symbols={symbols}"
         inst.url = inst.url if not all([symbol, symbols]) else f"{inst.url}?symbols={symbols}"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -480,7 +476,6 @@ class Market(Binance):
         inst.url = inst.url if not all([symbol, symbols]) else f"{inst.url}?symbols={symbols}"
         inst.url = inst.url if not windowSize else f"{inst.url}&windowSize={windowSize}"
         inst.url = inst.url if not responseType else f"{inst.url}&type={responseType}"
-
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         return inst.submit()

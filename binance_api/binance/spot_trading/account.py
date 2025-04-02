@@ -48,7 +48,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/account"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"omitZeroBalances={str(omitZeroBalances).lower()}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
         inst.signature()
@@ -87,7 +87,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/myTrades"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"symbol={symbol}"
         inst.payload = inst.payload if not orderId else f"{inst.payload}&orderId={orderId}"
@@ -119,7 +119,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
         inst.signature()
@@ -156,7 +156,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"symbol={symbol}"
         inst.payload = inst.payload if not (all([symbol, orderId, fromPreventedMatchId]) and not preventedMatchId) else f"{inst.payload}&orderId={orderId}&fromPreventedMatchId={fromPreventedMatchId}&limit={limit}"
@@ -212,7 +212,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/myAllocations"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"symbol={symbol}"
         inst.payload = inst.payload if not all([orderId, fromAllocationId]) else f"{inst.payload}&orderId={orderId}&fromAllocationId={fromAllocationId}"
@@ -245,7 +245,7 @@ class Account(Binance):
         """
         inst = cls()
         inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/account/commission"
-        inst.rtype = 'GET'
+        inst.rtype = "GET"
 
         inst.payload = f"symbol={symbol}&timestamp={TimeStampMS.now()}"
         inst.signature()
