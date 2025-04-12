@@ -93,7 +93,7 @@ class Binance:
 
     @rtype.setter
     def rtype(self, value: str) -> str:
-        if value not in ["GET", "POST"]:
+        if value not in ["GET", "POST", "DELETE"]:
             raise ValueError(f"{value} is not a valid request type")
         self._rtype = value
 
