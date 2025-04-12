@@ -69,15 +69,15 @@ class Binance:
 
     def __str__(self) -> str:
         """User-friendly output for a Binance object"""
-        return f"""
+        return f'''
             Request Type: {self._rtype}
             Url: {self._url}
             Payload: {self._payload}
-        """
+        '''
 
     def __repr__(self) -> str:
         """Developer-friendly representation of a Binance object"""
-        return f"Binance({repr(self._rtype)}, {repr(self._url)}, {repr(self._payload)})"
+        return f'Binance({repr(self._rtype)}, {repr(self._url)}, {repr(self._payload)})'
 
     @property
     def url(self) -> str:
@@ -94,7 +94,7 @@ class Binance:
     @rtype.setter
     def rtype(self, value: str) -> str:
         if value not in ["GET", "POST", "DELETE"]:
-            raise ValueError(f"{value} is not a valid request type")
+            raise ValueError(f'{value} is not a valid request type')
         self._rtype = value
 
     @property
@@ -118,7 +118,7 @@ class Binance:
         """
         signature = hmac.new(self._secret.encode("utf-8"), self._payload.encode("utf-8"), hashlib.sha256).hexdigest()
 
-        self._url = f"{self._url}?{self._payload}&signature={signature}"
+        self._url = f'{self._url}?{self._payload}&signature={signature}'
         self._header = {"X-MBX-APIKEY" : self._key}
 
     def submit(self) -> tuple:
@@ -157,7 +157,7 @@ class Binance:
             data = json.loads(response.data.decode("utf-8"))
 
             if response.status != 200:
-                logging.error(f"API Error: {response.status}, {data['msg']}")
+                logging.error(f'API Error: {response.status}, {data["msg"]}')
                 raise APIError(response.status, data["msg"])
 
             return (response.status, data)
