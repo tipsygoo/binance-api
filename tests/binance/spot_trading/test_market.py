@@ -11,7 +11,7 @@ class TestMarket:
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
-    def test_orderbook_successful_request(self, mock_timeout, mock_pool_manager):
+    def test_orderbook_success(self, mock_timeout, mock_pool_manager):
         """Test the orderbook method successfully retrieves order book data from the Binance API."""
         # Set up mock response
         mock_response = MagicMock()
@@ -50,7 +50,7 @@ class TestMarket:
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
-    def test_trades_successful_request(self, mock_timeout, mock_pool_manager):
+    def test_trades_success(self, mock_timeout, mock_pool_manager):
         """Test the trades method successfully retrieves recent trades from the Binance API."""
         # Set up mock response
         mock_response = MagicMock()
@@ -95,7 +95,7 @@ class TestMarket:
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
-    def test_symbol_price_successful_request(self, mock_timeout, mock_pool_manager):
+    def test_symbol_price_success(self, mock_timeout, mock_pool_manager):
         """Test the symbol_price method successfully retrieves price data from the Binance API."""
         # Set up mock response
         mock_response = MagicMock()
