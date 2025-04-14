@@ -47,10 +47,10 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/account"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/account'
         inst.rtype = "GET"
 
-        inst.payload = f"omitZeroBalances={str(omitZeroBalances).lower()}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'omitZeroBalances={str(omitZeroBalances).lower()}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -86,15 +86,15 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/myTrades"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/myTrades'
         inst.rtype = "GET"
 
-        inst.payload = f"symbol={symbol}"
-        inst.payload = inst.payload if not orderId else f"{inst.payload}&orderId={orderId}"
-        inst.payload = inst.payload if not startTime else f"{inst.payload}&startTime={startTime}"
-        inst.payload = inst.payload if not endTime else f"{inst.payload}&endTime={endTime}"
-        inst.payload = inst.payload if not fromId else f"{inst.payload}&fromId={fromId}"
-        inst.payload = f"{inst.payload}&limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'symbol={symbol}'
+        inst.payload = inst.payload if not orderId else f'{inst.payload}&orderId={orderId}'
+        inst.payload = inst.payload if not startTime else f'{inst.payload}&startTime={startTime}'
+        inst.payload = inst.payload if not endTime else f'{inst.payload}&endTime={endTime}'
+        inst.payload = inst.payload if not fromId else f'{inst.payload}&fromId={fromId}'
+        inst.payload = f'{inst.payload}&limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -118,10 +118,10 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order'
         inst.rtype = "GET"
 
-        inst.payload = f"recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -155,14 +155,14 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order'
         inst.rtype = "GET"
 
-        inst.payload = f"symbol={symbol}"
-        inst.payload = inst.payload if not (all([symbol, orderId, fromPreventedMatchId]) and not preventedMatchId) else f"{inst.payload}&orderId={orderId}&fromPreventedMatchId={fromPreventedMatchId}&limit={limit}"
-        inst.payload = inst.payload if not (all([symbol, orderId]) and not preventedMatchId) else f"{inst.payload}&orderId={orderId}"
-        inst.payload = inst.payload if not all([symbol, preventedMatchId]) else f"{inst.payload}&preventedMatchId={preventedMatchId}"
-        inst.payload = f"{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'symbol={symbol}'
+        inst.payload = inst.payload if not (all([symbol, orderId, fromPreventedMatchId]) and not preventedMatchId) else f'{inst.payload}&orderId={orderId}&fromPreventedMatchId={fromPreventedMatchId}&limit={limit}'
+        inst.payload = inst.payload if not (all([symbol, orderId]) and not preventedMatchId) else f'{inst.payload}&orderId={orderId}'
+        inst.payload = inst.payload if not all([symbol, preventedMatchId]) else f'{inst.payload}&preventedMatchId={preventedMatchId}'
+        inst.payload = f'{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -211,17 +211,17 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/myAllocations"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/myAllocations'
         inst.rtype = "GET"
 
-        inst.payload = f"symbol={symbol}"
-        inst.payload = inst.payload if not all([orderId, fromAllocationId]) else f"{inst.payload}&orderId={orderId}&fromAllocationId={fromAllocationId}"
-        inst.payload = inst.payload if not (fromAllocationId and not orderId) else f"{inst.payload}&fromAllocationId={fromAllocationId}"
-        inst.payload = inst.payload if not (orderId and not fromAllocationId) else f"{inst.payload}&orderId={orderId}"
-        inst.payload = inst.payload if not (all([startTime, endTime]) and not any([orderId, fromAllocationId])) else f"{inst.payload}&startTime={startTime}&endTime{endTime}"
-        inst.payload = inst.payload if not (startTime and not any([endTime, orderId, fromAllocationId])) else f"{inst.payload}&startTime={startTime}"
-        inst.payload = inst.payload if not (endTime and not any([startTime, orderId, fromAllocationId])) else f"{inst.payload}&endTime={endTime}"
-        inst.payload = f"{inst.payload}&limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'symbol={symbol}'
+        inst.payload = inst.payload if not all([orderId, fromAllocationId]) else f'{inst.payload}&orderId={orderId}&fromAllocationId={fromAllocationId}'
+        inst.payload = inst.payload if not (fromAllocationId and not orderId) else f'{inst.payload}&fromAllocationId={fromAllocationId}'
+        inst.payload = inst.payload if not (orderId and not fromAllocationId) else f'{inst.payload}&orderId={orderId}'
+        inst.payload = inst.payload if not (all([startTime, endTime]) and not any([orderId, fromAllocationId])) else f'{inst.payload}&startTime={startTime}&endTime{endTime}'
+        inst.payload = inst.payload if not (startTime and not any([endTime, orderId, fromAllocationId])) else f'{inst.payload}&startTime={startTime}'
+        inst.payload = inst.payload if not (endTime and not any([startTime, orderId, fromAllocationId])) else f'{inst.payload}&endTime={endTime}'
+        inst.payload = f'{inst.payload}&limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -244,10 +244,10 @@ class Account(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/account/commission"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/account/commission'
         inst.rtype = "GET"
 
-        inst.payload = f"symbol={symbol}&timestamp={TimeStampMS.now()}"
+        inst.payload = f'symbol={symbol}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
