@@ -36,7 +36,7 @@ class Exchange(Binance):
         (200, {})
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/ping"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ping'
         inst.rtype = "GET"
 
         return inst.submit()
@@ -60,7 +60,7 @@ class Exchange(Binance):
         (200, {"serverTime": 1565246363776})
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/time"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/time'
         inst.rtype = "GET"
 
         return inst.submit()
@@ -84,7 +84,7 @@ class Exchange(Binance):
         (200, {"timezone": "UTC", "serverTime": 1565246363776, ...})
         """
         inst = cls()
-        inst.url = f"https://{Binance.BASE_URL}/{Binance.API}/exchangeInfo"
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/exchangeInfo'
         inst.rtype = "GET"
 
         return inst.submit()
