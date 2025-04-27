@@ -99,7 +99,7 @@ class TestTrading:
 
         # Call the test_new_order method
         status, data = Trading.test_new_order(
-            "BTCUSDT", "BUY", "LIMIT", "5.00000000", "20000.00000000", 
+            "BTCUSDT", "BUY", "MARKET", "5.00000000",
             computeCommissionRates=False
         )
 
@@ -118,17 +118,17 @@ class TestTrading:
             # Payload is a separate parameter
             assert "symbol=BTCUSDT" in call_args[2]
             assert "side=BUY" in call_args[2]
-            assert "type=LIMIT" in call_args[2]
+            assert "type=MARKET" in call_args[2]
             assert "quantity=5.00000000" in call_args[2]
-            assert "price=20000.00000000" in call_args[2]
+            assert "timeInForce" not in call_args[2]
             assert "computeCommissionRates=false" in call_args[2]
         else:
             # Payload is part of the URL
             assert "symbol=BTCUSDT" in call_args[1]
             assert "side=BUY" in call_args[1]
-            assert "type=LIMIT" in call_args[1]
+            assert "type=MARKET" in call_args[1]
             assert "quantity=5.00000000" in call_args[1]
-            assert "price=20000.00000000" in call_args[1]
+            assert "timeInForce" not in call_args[1]
             assert "computeCommissionRates=false" in call_args[1]
 
     @patch('urllib3.PoolManager')
