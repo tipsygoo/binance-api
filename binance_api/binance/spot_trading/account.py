@@ -100,7 +100,7 @@ class Account(Binance):
 
         return inst.submit()
     
-    @classmethod #TODO: APIError: (401) Invalid API-key, IP, or permissions for action.
+    @classmethod
     def unfilled_order_count(cls, recvWindow: int = 5000) -> tuple:
         """
         Retrieve the user's unfilled order count for all intervals from the Binance API.
@@ -127,7 +127,7 @@ class Account(Binance):
 
         return inst.submit()
 
-    @classmethod #TODO: APIError: (401) Invalid API-key, IP, or permissions for action.
+    @classmethod #TODO: APIError: (400) Too many parameters; expected '3' and received '4'.
     def prevented_matches(cls, symbol: str, preventedMatchId: int = None, orderId: str = None, fromPreventedMatchId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve the list of orders that were expired due to Self-Trade Prevention (STP).
