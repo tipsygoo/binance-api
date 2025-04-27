@@ -108,7 +108,7 @@ class TestAccount:
         # Call the trade_list method
         # Note: Using Account directly since it's not a class method but an instance method
         # that's incorrectly defined with 'cls' parameter
-        status, data = Account.trade_list(Account, "BTCUSDT")
+        status, data = Account.trade_list("BTCUSDT")
 
         # Verify the results
         assert status == 200
