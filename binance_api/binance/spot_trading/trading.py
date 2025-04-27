@@ -108,7 +108,7 @@ class Trading(Binance):
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
         elif orderType in ["STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"]:
             inst.payload = f'{inst.payload}&quantity={quantity}'
-            inst.payload = inst.payload if not price else f'{inst.payload}&price{price}'
+            inst.payload = inst.payload if not price else f'{inst.payload}&price={price}'
             inst.payload = inst.payload if not kwargs.get("stopPrice", False) else f'{inst.payload}&stopPrice={kwargs["stopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
             inst.payload = inst.payload if not kwargs.get("icebergQty", False) else f'{inst.payload}&icebergQty={kwargs["icebergQty"]}'
@@ -119,7 +119,8 @@ class Trading(Binance):
         inst.payload = inst.payload if not kwargs.get("newOrderRespType", False) else f'{inst.payload}&newOrderRespType={kwargs["newOrderRespType"]}'
         inst.payload = inst.payload if not kwargs.get("selfTradePreventionMode", False) else f'{inst.payload}&selfTradePreventionMode={kwargs["selfTradePreventionMode"]}'
 
-        inst.payload = f'{inst.payload}&timeInForce={timeInForce}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        inst.payload = inst.payload if not "LIMIT" in orderType else f'{inst.payload}&timeInForce={timeInForce}'
+        inst.payload = f'{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -174,7 +175,7 @@ class Trading(Binance):
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
         elif orderType in ["STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"]:
             inst.payload = f'{inst.payload}&quantity={quantity}'
-            inst.payload = inst.payload if not price else f'{inst.payload}&price{price}'
+            inst.payload = inst.payload if not price else f'{inst.payload}&price={price}'
             inst.payload = inst.payload if not kwargs.get("stopPrice", False) else f'{inst.payload}&stopPrice={kwargs["stopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
             inst.payload = inst.payload if not kwargs.get("icebergQty", False) else f'{inst.payload}&icebergQty={kwargs["icebergQty"]}'
@@ -185,7 +186,8 @@ class Trading(Binance):
         inst.payload = inst.payload if not kwargs.get("newOrderRespType", False) else f'{inst.payload}&newOrderRespType={kwargs["newOrderRespType"]}'
         inst.payload = inst.payload if not kwargs.get("selfTradePreventionMode", False) else f'{inst.payload}&selfTradePreventionMode={kwargs["selfTradePreventionMode"]}'
 
-        inst.payload = f'{inst.payload}&timeInForce={timeInForce}&recvWindow={recvWindow}&computeCommissionRates={str(computeCommissionRates).lower()}&timestamp={TimeStampMS.now()}'
+        inst.payload = inst.payload if not "LIMIT" in orderType else f'{inst.payload}&timeInForce={timeInForce}'
+        inst.payload = f'{inst.payload}&recvWindow={recvWindow}&computeCommissionRates={str(computeCommissionRates).lower()}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -206,13 +208,17 @@ class Trading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
+        API Notes
+        ---------
+        Param 'origClientOrderId' or 'orderId' must be sent
+
         Returns
         -------
         tuple
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order/test'
+        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -368,7 +374,7 @@ class Trading(Binance):
         return inst.submit()
 
     @classmethod
-    def cancel_replace(cls, symbol: str, side: str, orderType: str, cancelReplaceMode: str, quantity: str, price: str = None, cancelOrderId: str = None, cancelOrigClientOrderId: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def cancel_replace(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, cancelOrderId: str = None, cancelOrigClientOrderId: str = None, cancelReplaceMode: str = "STOP_ON_FAILURE", orderRateLimitExceededMode: str = "DO_NOTHING", timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Cancels an existing order and places a new order on the same symbol.
 
@@ -384,8 +390,6 @@ class Trading(Binance):
             The side of the order, either 'BUY' or 'SELL'.
         orderType : str
             The type of the new order, e.g., 'LIMIT', 'MARKET', 'STOP_LOSS', etc.
-        cancelReplaceMode : str
-            The mode of cancel and replace operation.
         quantity : str
             The quantity of the asset to trade.
         price : str, optional
@@ -394,6 +398,15 @@ class Trading(Binance):
             The ID of the order to cancel, by default None.
         cancelOrigClientOrderId : str, optional
             The original client order ID to cancel, by default None.
+        cancelReplaceMode : str, optional
+            The mode of cancel and replace operation, by default STOP_ON_FAILURE.
+            - STOP_ON_FAILURE: If the cancel request fails, the new order placement will not be attempted.
+            - ALLOW_FAILURE: New order placement will be attempted even if cancel request fails.
+        orderRateLimitExceededMode:
+            Supported values:
+            - DO_NOTHING: Will only attempt to cancel the order if account has not exceeded the unfilled order rate limit.
+            - CANCEL_ONLY: Will always cancel the order.
+            By default DO_NOTHING.
         timeInForce : str, optional
             The time in force for the new order, by default 'GTC' (Good Till Cancelled).
         recvWindow : int, optional
@@ -405,12 +418,10 @@ class Trading(Binance):
         cancelNewClientOrderId: Used to uniquely identify this cancel. Automatically generated by default.
         newOrderRespType: Set the response JSON. ACK, RESULT, or FULL; MARKET and LIMIT order types default to FULL, all other orders default to ACK.
         selfTradePreventionMode: The allowed enums is dependent on what is configured on the symbol.
-        cancelRestrictions:
-            - ONLY_NEW - Cancel will succeed if the order status is NEW.
-            - ONLY_PARTIALLY_FILLED - Cancel will succeed if order status is PARTIALLY_FILLED.
-        orderRateLimitExceededMode:
-            - DO_NOTHING (default) - will only attempt to cancel the order if account has not exceeded the unfilled order rate limit.
-            - CANCEL_ONLY - will always cancel the order.
+        cancelRestrictions: 
+            Supported values:
+            - ONLY_NEW: Cancel will succeed if the order status is NEW.
+            - ONLY_PARTIALLY_FILLED: Cancel will succeed if the order status is PARTIALLY_FILLED.
 
         Returns
         -------
@@ -421,7 +432,7 @@ class Trading(Binance):
         inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order/cancelReplace'
         inst.rtype = "POST"
 
-        inst.payload = f'{inst.url}&symbol={symbol}&side={side}&type={orderType}&cancelReplaceMode{cancelReplaceMode}'
+        inst.payload = f'symbol={symbol}&side={side}&type={orderType}&cancelReplaceMode={cancelReplaceMode}'
         inst.payload = inst.payload if not cancelOrderId else f'{inst.payload}&cancelOrderId={cancelOrderId}'
         inst.payload = inst.payload if not (cancelOrigClientOrderId and not cancelOrderId) else f'{inst.payload}&cancelOrigClientOrderId={cancelOrigClientOrderId}'
 
@@ -436,7 +447,7 @@ class Trading(Binance):
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
         elif orderType in ["STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"]:
             inst.payload = f'{inst.payload}&quantity={quantity}'
-            inst.payload = inst.payload if not price else f'{inst.payload}&price{price}'
+            inst.payload = inst.payload if not price else f'{inst.payload}&price={price}'
             inst.payload = inst.payload if not kwargs.get("stopPrice", False) else f'{inst.payload}&stopPrice={kwargs["stopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("trailingDelta", False) else f'{inst.payload}&trailingDelta={kwargs["trailingDelta"]}'
             inst.payload = inst.payload if not kwargs.get("icebergQty", False) else f'{inst.payload}&icebergQty={kwargs["icebergQty"]}'
@@ -447,14 +458,15 @@ class Trading(Binance):
         inst.payload = inst.payload if not kwargs.get("newOrderRespType", False) else f'{inst.payload}&newOrderRespType={kwargs["newOrderRespType"]}'
         inst.payload = inst.payload if not kwargs.get("selfTradePreventionMode", False) else f'{inst.payload}&selfTradePreventionMode={kwargs["selfTradePreventionMode"]}'
         inst.payload = inst.payload if not kwargs.get("cancelRestrictions", False) else f'{inst.payload}&cancelRestrictions={kwargs["cancelRestrictions"]}'
-        inst.payload = inst.payload if not kwargs.get("orderRateLimitExceededMode", False) else f'{inst.payload}&orderRateLimitExceededMode={kwargs["orderRateLimitExceededMode"]}'
 
-        inst.payload = f'{inst.payload}&timeInForce={timeInForce}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        inst.payload = inst.payload if not "LIMIT" in orderType else f'{inst.payload}&timeInForce={timeInForce}'
+        inst.payload = f'{inst.payload}&orderRateLimitExceededMode={orderRateLimitExceededMode}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+
         inst.signature()
 
         return inst.submit()
 
-    @classmethod
+    @classmethod #TODO Continue testing from here...
     def new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: str = None, belowPrice: str = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Creates an one-cancels-the-other (OCO) pair, where activation of one order immediately cancels the other.
@@ -521,7 +533,7 @@ class Trading(Binance):
             inst.payload = inst.payload if not kwargs.get("aboveStopPrice", False) else f'{inst.payload}&aboveStopPrice={kwargs["aboveStopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("aboveTrailingDelta", False) else f'{inst.payload}&aboveTrailingDelta={kwargs["aboveTrailingDelta"]}'
         elif aboveType in ["STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"]:
-            inst.payload = inst.payload if not abovePrice else f'{inst.payload}&abovePrice{abovePrice}'
+            inst.payload = inst.payload if not abovePrice else f'{inst.payload}&abovePrice={abovePrice}'
             inst.payload = inst.payload if not kwargs.get("aboveStopPrice", False) else f'{inst.payload}&aboveStopPrice={kwargs["aboveStopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("aboveTrailingDelta", False) else f'{inst.payload}&aboveTrailingDelta={kwargs["aboveTrailingDelta"]}'
             inst.payload = inst.payload if not kwargs.get("aboveIcebergQty", False) else f'{inst.payload}&aboveIcebergQty={kwargs["aboveIcebergQty"]}'
@@ -537,7 +549,7 @@ class Trading(Binance):
             inst.payload = inst.payload if not kwargs.get("belowStopPrice", False) else f'{inst.payload}&belowStopPrice={kwargs["belowStopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("belowTrailingDelta", False) else f'{inst.payload}&belowTrailingDelta={kwargs["belowTrailingDelta"]}'
         elif belowType in ["STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"]:
-            inst.payload = inst.payload if not belowPrice else f'{inst.payload}&belowPrice{belowPrice}'
+            inst.payload = inst.payload if not belowPrice else f'{inst.payload}&belowPrice={belowPrice}'
             inst.payload = inst.payload if not kwargs.get("belowStopPrice", False) else f'{inst.payload}&belowStopPrice={kwargs["belowStopPrice"]}'
             inst.payload = inst.payload if not kwargs.get("belowTrailingDelta", False) else f'{inst.payload}&belowTrailingDelta={kwargs["belowTrailingDelta"]}'
             inst.payload = inst.payload if not kwargs.get("belowIcebergQty", False) else f'{inst.payload}&belowIcebergQty={kwargs["belowIcebergQty"]}'
