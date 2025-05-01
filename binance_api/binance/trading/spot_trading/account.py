@@ -52,7 +52,7 @@ class SpotAccount(Binance):
 
         inst.payload = f'omitZeroBalances={str(omitZeroBalances).lower()}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
-
+        
         return inst.submit()
     
     @classmethod
@@ -173,7 +173,7 @@ class SpotAccount(Binance):
         inst.signature()
 
         return inst.submit()
-
+    
     @classmethod
     def allocations(cls, symbol: str, startTime: int = None, endTime: int = None, fromAllocationId: int = None, orderId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
@@ -257,5 +257,5 @@ class SpotAccount(Binance):
 
         inst.payload = f'symbol={symbol}&timestamp={TimeStampMS.now()}'
         inst.signature()
-
+        
         return inst.submit()

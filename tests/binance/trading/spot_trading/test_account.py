@@ -387,7 +387,7 @@ class TestSpotAccount:
         # Test that ConnectionError is raised when calling the account method
         with pytest.raises(ConnectionError) as excinfo:
             SpotAccount.account()
-
+        
         # Verify the error message - the base class wraps the original error
         # with a new message "API connection failed"
         assert "API connection failed" in str(excinfo.value)
