@@ -838,7 +838,7 @@ class SpotTrading(Binance):
         inst.payload = ""
         inst.payload = inst.payload if not orderListId else f'{inst.payload}&orderListId={orderListId}'
         inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'{inst.payload}&listClientOrderId={listClientOrderId}'
- 
+
         inst.payload = f'{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
@@ -1020,5 +1020,5 @@ class SpotTrading(Binance):
 
         inst.payload = f'{inst.payload}&recvWindow={recvWindow}&computeCommissionRates={str(computeCommissionRates).lower()}&timestamp={TimeStampMS.now()}'
         inst.signature()
-
+        
         return inst.submit()

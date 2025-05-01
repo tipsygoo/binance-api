@@ -558,7 +558,7 @@ class TestSpotTrading:
         call_args = mock_http.request.call_args[0]
         assert call_args[0] == "POST"
         assert "sor/order" in call_args[1]
-
+        
         # Check if payload is in the URL or in a separate parameter
         if len(call_args) > 2:
             # Payload is a separate parameter
