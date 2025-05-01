@@ -86,5 +86,5 @@ class Exchange(Binance):
         inst = cls()
         inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/exchangeInfo'
         inst.rtype = "GET"
-
+        
         return inst.submit()
