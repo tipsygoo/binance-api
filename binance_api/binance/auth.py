@@ -161,7 +161,7 @@ class Binance:
                 raise APIError(response.status, data["msg"])
 
             return (response.status, data)
-
+        
         except ConnectionError as e:
             logging.error("API connection failed", exc_info=True)
             raise ConnectionError("API connection failed") from e

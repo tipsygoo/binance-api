@@ -168,7 +168,7 @@ class TestBinance:
         # Test that APIError is raised
         with pytest.raises(APIError) as excinfo:
             self.binance.submit()
-
+        
         # Verify the error details
         assert excinfo.value.status == 400
         assert excinfo.value.message == "Invalid symbol"
