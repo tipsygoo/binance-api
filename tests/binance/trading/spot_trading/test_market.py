@@ -215,7 +215,7 @@ class TestMarket:
         assert len(data) == 2
         assert data[0]["symbol"] == "BTCUSDT"
         assert data[1]["symbol"] == "ETHUSDT"
-
+        
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
         call_args = mock_http.request.call_args[0]

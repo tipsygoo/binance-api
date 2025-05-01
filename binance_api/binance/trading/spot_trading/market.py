@@ -63,7 +63,7 @@ class SpotMarket(Binance):
         inst.rtype = "GET"
 
         return inst.submit()
-  
+    
     @classmethod
     def trades(cls, symbol: str, limit: int = None) -> tuple:
         """
@@ -117,7 +117,6 @@ class SpotMarket(Binance):
         >>> Market.historical_trades("BTCUSDT")
         (200, [{"id": 28457, "price": "4.00000100", "qty": "12.00000000", "quoteQty": "48.000012", "time": 1499865549590, "isBuyerMaker": true, "isBestMatch": true}, ...])
         """
-
         inst = cls()
         inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/historicalTrades?symbol={symbol}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
@@ -329,7 +328,7 @@ class SpotMarket(Binance):
         inst.rtype = "GET"
 
         return inst.submit()
-
+    
     @classmethod
     def trading_day(cls, symbol: str = None, symbols: str = None, timeZone: int = None, responseType: str = None) -> tuple:
         """
@@ -477,5 +476,5 @@ class SpotMarket(Binance):
         inst.url = inst.url if not windowSize else f'{inst.url}&windowSize={windowSize}'
         inst.url = inst.url if not responseType else f'{inst.url}&type={responseType}'
         inst.rtype = "GET"
-
+        
         return inst.submit()
