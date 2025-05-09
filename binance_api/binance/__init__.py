@@ -1,6 +1,6 @@
+__doc__ = """
+binance_api.binance
+===================
+A submodule for all API interfaces allowed by
+the Binance platform.
 """
-A module to cover all the basic API calls
-for exchange and account information.
-"""
-
-from .auth import Binance
