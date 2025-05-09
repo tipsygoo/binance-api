@@ -10,17 +10,21 @@ class SpotTrading(Binance):
     and querying orders and order lists. It extends the Binance base class and utilizes class methods to
     perform HTTP GET requests to the Binance API endpoints.
 
+    Inherits
+    --------
+    Binance : The base class for Binance API interactions.
+
     Methods
     -------
     new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Create a new order for a given symbol.
     test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
         Test new order creation and signature/recvWindow.
-    query_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple
+    order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Check an order's status.
-    query_all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve all account orders; active, canceled, or filled.
-    query_open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
+    open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve all open orders on a symbol.
     cancel_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, newClientOrderId: str = None, cancelRestrictions: str = None, recvWindow: int = 5000) -> tuple
         Cancel an active order.
@@ -34,11 +38,11 @@ class SpotTrading(Binance):
         Creates an one-trigger-the-other (OTO) pair.
     cancel_order_list(cls, symbol: str, orderListId: str = None, listClientOrderId: str = None, newClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Cancels an entire order list.
-    query_order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple
+    order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Retrieves a specific order list based.
-    query_all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieves all order lists.
-    query_open_order_list(cls, recvWindow: int = 5000) -> tuple
+    open_order_list(cls, recvWindow: int = 5000) -> tuple
         Retrieves all open order lists.
     new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Places an order using smart order routing (SOR).
@@ -92,7 +96,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order'
+        inst.url = f'{inst._base_api}/order'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&type={orderType}'
@@ -161,7 +165,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order/test'
+        inst.url = f'{inst._base_api}/order/test'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&type={orderType}'
@@ -197,7 +201,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def query_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
+    def order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
         """
         Check an order's status.
 
@@ -222,7 +226,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order'
+        inst.url = f'{inst._base_api}/order'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -235,7 +239,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def query_all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve all account orders; active, canceled, or filled.
 
@@ -267,7 +271,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/allOrders'
+        inst.url = f'{inst._base_api}/allOrders'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -281,7 +285,7 @@ class SpotTrading(Binance):
         return inst.submit()
     
     @classmethod
-    def query_open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple:
+    def open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple:
         """
         Retrieve all open orders on a symbol.
 
@@ -300,7 +304,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/openOrders'
+        inst.url = f'{inst._base_api}/openOrders'
         inst.rtype = "GET"
 
         inst.payload = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}' if not symbol else f'symbol={symbol}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
@@ -337,7 +341,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order'
+        inst.url = f'{inst._base_api}/order'
         inst.rtype = "DELETE"
 
         inst.payload = f'symbol={symbol}'
@@ -369,7 +373,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/openOrders'
+        inst.url = f'{inst._base_api}/openOrders'
         inst.rtype = "DELETE"
 
         inst.payload = f'symbol={symbol}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
@@ -433,7 +437,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/order/cancelReplace'
+        inst.url = f'{inst._base_api}/order/cancelReplace'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&type={orderType}&cancelReplaceMode={cancelReplaceMode}'
@@ -525,7 +529,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/orderList/oco'
+        inst.url = f'{inst._base_api}/orderList/oco'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&quantity={quantity}&aboveType={aboveType}&belowType={belowType}'
@@ -620,7 +624,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/orderList/oto'
+        inst.url = f'{inst._base_api}/orderList/oto'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&workingType={workingType}&workingSide={workingSide}&workingPrice={workingPrice}&workingQuantity={workingQuantity}&pendingType={pendingType}&pendingSide={pendingSide}&pendingQuantity={pendingQuantity}'
@@ -714,7 +718,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/orderList/otoco'
+        inst.url = f'{inst._base_api}/orderList/otoco'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&workingType={workingType}&workingSide={workingSide}&workingPrice={workingPrice}&workingQuantity={workingQuantity}&pendingSide={pendingSide}&pendingQuantity={pendingQuantity}&pendingAboveType={pendingAboveType}&pendingBelowType={pendingBelowType}'
@@ -799,7 +803,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/orderList'
+        inst.url = f'{inst._base_api}/orderList'
         inst.rtype = "DELETE"
 
         inst.payload = f'symbol={symbol}'
@@ -813,7 +817,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def query_order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
+    def order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
         """
         Retrieves a specific order list based on provided optional parameters.
 
@@ -832,20 +836,21 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/orderList'
+        inst.url = f'{inst._base_api}/orderList'
         inst.rtype = "GET"
 
         inst.payload = ""
         inst.payload = inst.payload if not orderListId else f'{inst.payload}&orderListId={orderListId}'
         inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'{inst.payload}&listClientOrderId={listClientOrderId}'
 
-        inst.payload = f'{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        payload_tail = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
         inst.signature()
 
         return inst.submit()
 
     @classmethod
-    def query_all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieves all order lists based on provided optional parameters.
 
@@ -868,7 +873,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/allOrderList'
+        inst.url = f'{inst._base_api}/allOrderList'
         inst.rtype = "GET"
 
         inst.payload = ""
@@ -876,13 +881,14 @@ class SpotTrading(Binance):
         inst.payload = inst.payload if not (startTime and not fromId) else f'{inst.payload}&startTime={startTime}'
         inst.payload = inst.payload if not (endTime and not fromId) else f'{inst.payload}&endTime={endTime}'
 
-        inst.payload = f'{inst.payload}&limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        payload_tail = f'limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
         inst.signature()
 
         return inst.submit()
 
     @classmethod
-    def query_open_order_list(cls, recvWindow: int = 5000) -> tuple:
+    def open_order_list(cls, recvWindow: int = 5000) -> tuple:
         """
         Retrieves all open order lists.
 
@@ -897,7 +903,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/openOrderList'
+        inst.url = f'{inst._base_api}/openOrderList'
         inst.rtype = "GET"
 
         inst.payload = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
@@ -942,7 +948,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/sor/order'
+        inst.url = f'{inst._base_api}/sor/order'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&type={orderType}&quantity={quantity}'
@@ -1003,7 +1009,7 @@ class SpotTrading(Binance):
             A tuple containing the response from the API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/sor/order/test'
+        inst.url = f'{inst._base_api}/sor/order/test'
         inst.rtype = "POST"
 
         inst.payload = f'symbol={symbol}&side={side}&type={orderType}&quantity={quantity}'
