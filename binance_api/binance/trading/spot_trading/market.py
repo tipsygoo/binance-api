@@ -8,6 +8,10 @@ class SpotMarket(Binance):
     aggregate trades, candlestick data, average prices, and ticker information. It extends the Binance base class and
     uses class methods to perform HTTP GET requests to the Binance API endpoints.
 
+    Inherits
+    --------
+    Binance : The base class for Binance API interactions.
+
     Methods
     -------
     orderbook(symbol: str, limit: int = None) -> tuple
@@ -58,7 +62,7 @@ class SpotMarket(Binance):
         (200, {"lastUpdateId": 1027024, "bids": [["4.00000000","431.00000000"]],"asks": [["4.00000200","12.00000000"]]})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/depth?symbol={symbol}'
+        inst.url = f'{inst._base_api}/depth?symbol={symbol}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
         inst.rtype = "GET"
 
@@ -87,7 +91,7 @@ class SpotMarket(Binance):
         (200, [{"id": 28457, "price": "4.00000100", "qty": "12.00000000", "quoteQty": "48.000012", "time": 1499865549590, "isBuyerMaker": true, "isBestMatch": true}, ...])
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/trades?symbol={symbol}'
+        inst.url = f'{inst._base_api}/trades?symbol={symbol}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
         inst.rtype = "GET"
 
@@ -118,7 +122,7 @@ class SpotMarket(Binance):
         (200, [{"id": 28457, "price": "4.00000100", "qty": "12.00000000", "quoteQty": "48.000012", "time": 1499865549590, "isBuyerMaker": true, "isBestMatch": true}, ...])
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/historicalTrades?symbol={symbol}'
+        inst.url = f'{inst._base_api}/historicalTrades?symbol={symbol}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
         inst.url = inst.url if not fromId else f'{inst.url}&fromId={str(fromId)}'
         inst.rtype = "GET"
@@ -156,7 +160,7 @@ class SpotMarket(Binance):
         (200, [{"a": 26129, "p": "0.01633102", "q": "4.70443515", "f": 27781, "l": 27781, "T": 1498793709153, "m": true, "M": true}, ...])
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/aggTrades?symbol={symbol}'
+        inst.url = f'{inst._base_api}/aggTrades?symbol={symbol}'
         inst.url = inst.url if not fromId else f'{inst.url}&fromId={str(fromId)}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
@@ -215,7 +219,7 @@ class SpotMarket(Binance):
         (200, [[1499040000000, "0.01634790", "0.80000000", "0.01575800", "0.01577100", "148976.11427815", 1499644799999, "2434.19055334", 308, "1756.87402397", "28.46694368", "0"], ...])
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/klines?symbol={symbol}&interval={interval}'
+        inst.url = f'{inst._base_api}/klines?symbol={symbol}&interval={interval}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
         inst.url = inst.url if not timeZone else f'{inst.url}&timeZone={str(timeZone)}'
@@ -257,7 +261,7 @@ class SpotMarket(Binance):
         (200, [[1499040000000, "0.01634790", "0.80000000", "0.01575800", "0.01577100", "148976.11427815", 1499644799999, "2434.19055334", 308, "1756.87402397", "28.46694368", "0"], ...])
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/uiKlines?symbol={symbol}&interval={interval}'
+        inst.url = f'{inst._base_api}/uiKlines?symbol={symbol}&interval={interval}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
         inst.url = inst.url if not timeZone else f'{inst.url}&timeZone={str(timeZone)}'
@@ -287,7 +291,7 @@ class SpotMarket(Binance):
         (200, {"mins": 5, "price": "9.35751834", "closeTime": 1694061154503})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/avgPrice?symbol={symbol}'
+        inst.url = f'{inst._base_api}/avgPrice?symbol={symbol}'
         inst.rtype = "GET"
 
         return inst.submit()
@@ -319,7 +323,7 @@ class SpotMarket(Binance):
         (200, {"symbol": "BTCUSDT", "priceChange": "500.00", "priceChangePercent": "5.00", ...})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ticker/24hr'
+        inst.url = f'{inst._base_api}/ticker/24hr'
         inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
@@ -358,7 +362,7 @@ class SpotMarket(Binance):
         (200, {"symbol": "BTCUSDT", "priceChange": "500.00", "priceChangePercent": "5.00", ...})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ticker/tradingDay'
+        inst.url = f'{inst._base_api}/ticker/tradingDay'
         inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
@@ -397,7 +401,7 @@ class SpotMarket(Binance):
         (200, {"symbol": "LTCUSDT","price": "100.31000000"})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ticker/price'
+        inst.url = f'{inst._base_api}/ticker/price'
         inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
@@ -428,7 +432,7 @@ class SpotMarket(Binance):
         (200, {"symbol": "LTCBTC","bidPrice": "4.00000000","bidQty": "431.00000000","askPrice": "4.00000200","askQty": "9.00000000"})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ticker/bookTicker'
+        inst.url = f'{inst._base_api}/ticker/bookTicker'
         inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
@@ -469,7 +473,7 @@ class SpotMarket(Binance):
         (200, {"symbol": "BTCUSDT", "priceChange": "500.00", "priceChangePercent": "5.00", ...})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ticker'
+        inst.url = f'{inst._base_api}/ticker'
         inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
