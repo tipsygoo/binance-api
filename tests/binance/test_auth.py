@@ -43,6 +43,9 @@ class TestBinance:
         assert self.binance._rtype is None
         assert self.binance._payload is None
         assert self.binance._header == {}
+        # Verify the object is initialized with correct base URLs
+        assert self.binance._base_api == f'https://{Binance.BASE_URL}/{Binance.API}'
+        assert self.binance._base_sapi == f'https://{Binance.BASE_URL}/{Binance.SAPI}'
         # Just check that the keys are set to some value, not the exact value
         assert self.binance._key is not None
         assert self.binance._secret is not None
