@@ -10,6 +10,10 @@ class SpotAccount(Binance):
     information such as account details, trade history, unfilled order count, prevented matches due to
     Self-Trade Prevention (STP), allocations from Smart Order Routing (SOR), and commission rates for a specific symbol.
 
+    Inherits
+    --------
+    Binance : The base class for Binance API interactions.
+
     Methods
     -------
     account(omitZeroBalances: bool = True, recvWindow: int = 5000) -> tuple
@@ -47,7 +51,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/account'
+        inst.url = f'{inst._base_api}/account'
         inst.rtype = "GET"
 
         inst.payload = f'omitZeroBalances={str(omitZeroBalances).lower()}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
@@ -87,7 +91,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/myTrades'
+        inst.url = f'{inst._base_api}/myTrades'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -120,7 +124,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/rateLimit/order'
+        inst.url = f'{inst._base_api}/rateLimit/order'
         inst.rtype = "GET"
 
         inst.payload = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
@@ -161,7 +165,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/myPreventedMatches'
+        inst.url = f'{inst._base_api}/myPreventedMatches'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -218,7 +222,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/myAllocations'
+        inst.url = f'{inst._base_api}/myAllocations'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}'
@@ -252,7 +256,7 @@ class SpotAccount(Binance):
             A tuple containing the response from the Binance API.
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/account/commission'
+        inst.url = f'{inst._base_api}/account/commission'
         inst.rtype = "GET"
 
         inst.payload = f'symbol={symbol}&timestamp={TimeStampMS.now()}'
