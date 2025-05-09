@@ -8,6 +8,10 @@ class Exchange(Binance):
     interact with the Binance API. It includes methods to test connectivity, get
     server time, and retrieve exchange information.
 
+    Inherits
+    --------
+    Binance : The base class for Binance API interactions.
+
     Methods
     -------
     ping()
@@ -36,7 +40,7 @@ class Exchange(Binance):
         (200, {})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/ping'
+        inst.url = f'{inst._base_api}/ping'
         inst.rtype = "GET"
 
         return inst.submit()
@@ -60,7 +64,7 @@ class Exchange(Binance):
         (200, {"serverTime": 1565246363776})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/time'
+        inst.url = f'{inst._base_api}/time'
         inst.rtype = "GET"
 
         return inst.submit()
@@ -84,7 +88,7 @@ class Exchange(Binance):
         (200, {"timezone": "UTC", "serverTime": 1565246363776, ...})
         """
         inst = cls()
-        inst.url = f'https://{Binance.BASE_URL}/{Binance.API}/exchangeInfo'
+        inst.url = f'{inst._base_api}/exchangeInfo'
         inst.rtype = "GET"
         
         return inst.submit()
