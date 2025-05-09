@@ -36,9 +36,9 @@ class TestExchange:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/ping" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/ping" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -67,9 +67,9 @@ class TestExchange:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/time" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/time" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -121,10 +121,10 @@ class TestExchange:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/exchangeInfo" in call_args[1]
-
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/exchangeInfo" in args[1]
+    
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
     def test_api_error_handling(self, mock_timeout, mock_pool_manager):
