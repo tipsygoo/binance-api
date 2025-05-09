@@ -1,10 +1,10 @@
 import os
 
 import json
+import logging
 import hmac, hashlib
 import urllib3, certifi
 
-import logging
 from dotenv import load_dotenv
 
 from binance_api.errors import APIError
@@ -22,12 +22,12 @@ class Binance:
 
     Attributes
     ----------
-    BASE_URL : str
-        The base URL for the Binance API, loaded from environment variables.
     API : str
         The API endpoint for general Binance API requests, loaded from environment variables.
     SAPI : str
         The API endpoint for secure Binance API requests, loaded from environment variables.
+    BASE_URL : str
+        The base URL for the Binance API, loaded from environment variables.
     url : str
         The URL for the current request.
     rtype : str
@@ -36,6 +36,10 @@ class Binance:
         The payload for the current request.
     _header : dict
         The headers for the current request.
+    _base_api : str
+        The base URL for the Binance API.
+    _base_sapi : str
+        The base URL for the secure Binance API.
     _key : str
         The public API key, loaded from environment variables.
     _secret : str
@@ -57,13 +61,16 @@ class Binance:
     API = os.getenv("BINANCE_API")
     SAPI = os.getenv("BINANCE_SAPI")
     BASE_URL = os.getenv("BINANCE_API_BASE_URL")
-
     def __init__(self) -> None:
         """Constructs a Binance object"""
         self._url = None
         self._rtype = None
         self._payload = None
         self._header = {}
+
+        self._base_api = f'https://{Binance.BASE_URL}/{Binance.API}'
+        self._base_sapi = f'https://{Binance.BASE_URL}/{Binance.SAPI}'
+
         self._key = os.getenv("BINANCE_PUBLIC_KEY")
         self._secret = os.getenv("BINANCE_SECRET_KEY")
 
