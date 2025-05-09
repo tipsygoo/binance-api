@@ -44,9 +44,9 @@ class TestMarket:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/depth?symbol=BTCUSDT" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/depth?symbol=BTCUSDT" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -89,9 +89,9 @@ class TestMarket:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/trades?symbol=BTCUSDT" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/trades?symbol=BTCUSDT" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -123,9 +123,9 @@ class TestMarket:
 
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/ticker/price?symbol=BTCUSDT" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/ticker/price?symbol=BTCUSDT" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -176,12 +176,12 @@ class TestMarket:
 
         # Verify the mock was called correctly with all parameters in the URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/klines?symbol=BTCUSDT&interval=1h" in call_args[1]
-        assert "&startTime=1499040000000" in call_args[1]
-        assert "&endTime=1499644799999" in call_args[1]
-        assert "&limit=500" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/klines?symbol=BTCUSDT&interval=1h" in args[1]
+        assert "&startTime=1499040000000" in args[1]
+        assert "&endTime=1499644799999" in args[1]
+        assert "&limit=500" in args[1]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -218,8 +218,8 @@ class TestMarket:
         
         # Verify the mock was called correctly with the expected URL
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/ticker/price?symbols=" in call_args[1]
-        assert "BTCUSDT" in call_args[1]
-        assert "ETHUSDT" in call_args[1]
+        args, _ = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/ticker/price?symbols=" in args[1]
+        assert "BTCUSDT" in args[1]
+        assert "ETHUSDT" in args[1]
