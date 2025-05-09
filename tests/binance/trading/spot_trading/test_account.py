@@ -1,3 +1,4 @@
+import os
 import json
 import pytest
 from unittest.mock import patch, MagicMock
@@ -5,9 +6,32 @@ from unittest.mock import patch, MagicMock
 from binance_api.binance.trading.spot_trading.account import SpotAccount
 from binance_api.errors import APIError
 
-
 class TestSpotAccount:
     """Test suite for the SpotAccount class."""
+
+    def setup_method(self):
+        """Set up test fixtures before each test method."""
+        # Mock environment variables
+        self.mock_env = {
+            "BINANCE_API": "api/v3",
+            "BINANCE_SAPI": "sapi/v1",
+            "BINANCE_API_BASE_URL": "api.binance.com",
+            "BINANCE_PUBLIC_KEY": "test_public_key",
+            "BINANCE_SECRET_KEY": "test_secret_key",
+            "URL_CONNECT_TIMEOUT": "1",
+            "URL_READ_TIMEOUT": "4"
+        }
+        
+        # Apply environment variable patches
+        for key, value in self.mock_env.items():
+            os.environ[key] = value
+
+    def teardown_method(self):
+        """Clean up after each test method."""
+        # Remove test environment variables
+        for key in self.mock_env.keys():
+            if key in os.environ:
+                del os.environ[key]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -64,13 +88,14 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/account" in call_args[1]
-        assert "omitZeroBalances=true" in call_args[1]
-        assert "recvWindow=5000" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/account" in args[1]
+        assert "omitZeroBalances=true" in args[1]
+        assert "recvWindow=5000" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -120,14 +145,15 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/myTrades" in call_args[1]
-        assert "symbol=BTCUSDT" in call_args[1]
-        assert "limit=500" in call_args[1]
-        assert "recvWindow=5000" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/myTrades" in args[1]
+        assert "symbol=BTCUSDT" in args[1]
+        assert "limit=500" in args[1]
+        assert "recvWindow=5000" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -176,12 +202,13 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/rateLimit/order" in call_args[1]
-        assert "recvWindow=5000" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/rateLimit/order" in args[1]
+        assert "recvWindow=5000" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -225,13 +252,14 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/myPreventedMatches" in call_args[1]  # This URL seems incorrect in the implementation
-        assert "symbol=BTCUSDT" in call_args[1]
-        assert "recvWindow=5000" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/myPreventedMatches" in args[1]  # This URL seems incorrect in the implementation
+        assert "symbol=BTCUSDT" in args[1]
+        assert "recvWindow=5000" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -280,14 +308,15 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/myAllocations" in call_args[1]
-        assert "symbol=BTCUSDT" in call_args[1]
-        assert "limit=500" in call_args[1]
-        assert "recvWindow=5000" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/myAllocations" in args[1]
+        assert "symbol=BTCUSDT" in args[1]
+        assert "limit=500" in args[1]
+        assert "recvWindow=5000" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -342,12 +371,13 @@ class TestSpotAccount:
 
         # Verify the mock was called correctly with the expected URL and parameters
         mock_http.request.assert_called_once()
-        call_args = mock_http.request.call_args[0]
-        assert call_args[0] == "GET"
-        assert "/account/commission" in call_args[1]
-        assert "symbol=BTCUSDT" in call_args[1]
-        assert "timestamp=" in call_args[1]
-        assert "signature=" in call_args[1]
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/account/commission" in args[1]
+        assert "symbol=BTCUSDT" in args[1]
+        assert "timestamp=" in args[1]
+        assert "signature=" in args[1]
+        assert "X-MBX-APIKEY" in kwargs["headers"]
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
