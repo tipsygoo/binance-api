@@ -839,9 +839,8 @@ class SpotTrading(Binance):
         inst.url = f'{inst._base_api}/orderList'
         inst.rtype = "GET"
 
-        inst.payload = ""
-        inst.payload = inst.payload if not orderListId else f'{inst.payload}&orderListId={orderListId}'
-        inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'{inst.payload}&listClientOrderId={listClientOrderId}'
+        inst.payload = "" if not orderListId else f'orderListId={orderListId}'
+        inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'listClientOrderId={listClientOrderId}'
 
         payload_tail = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
@@ -876,10 +875,9 @@ class SpotTrading(Binance):
         inst.url = f'{inst._base_api}/allOrderList'
         inst.rtype = "GET"
 
-        inst.payload = ""
-        inst.payload = inst.payload if not fromId else f'{inst.payload}&fromId={fromId}'
-        inst.payload = inst.payload if not (startTime and not fromId) else f'{inst.payload}&startTime={startTime}'
-        inst.payload = inst.payload if not (endTime and not fromId) else f'{inst.payload}&endTime={endTime}'
+        inst.payload = "" if not fromId else f'fromId={fromId}'
+        inst.payload = inst.payload if not (startTime and not fromId) else f'startTime={startTime}'
+        inst.payload = inst.payload if not (endTime and not fromId) else f'{inst.payload}{"" if not inst.payload else "&"}endTime={endTime}'
 
         payload_tail = f'limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
