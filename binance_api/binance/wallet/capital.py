@@ -263,7 +263,7 @@ class Capital(Binance):
 
         return inst.submit()
     
-    @classmethod #TODO IP restriction for this method why????
+    @classmethod #FIXME IP restriction for this method why????
     def deposit_address(cls, coin: str, recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Fetch deposit address with network.
@@ -308,7 +308,7 @@ class Capital(Binance):
 
         return inst.submit()
 
-    @classmethod #TODO IP restriction for this method why????
+    @classmethod #FIXME IP restriction for this method why????
     def deposit_address_list(cls, coin: str, network: str = None) -> tuple:
         """
         Fetch deposit address list with network.
@@ -339,7 +339,7 @@ class Capital(Binance):
 
         return inst.submit()
 
-    @classmethod #TODO IP restriction for this method why????
+    @classmethod #FIXME IP restriction for this method why????
     def one_click_arrival_deposit_apply(cls, depositId: str = None, txId: str = None, **kwargs) -> tuple:
         """
         Apply deposit credit for expired address (One click arrival).
