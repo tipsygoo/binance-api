@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 from binance_api.helpers import TimeStampMS
 
@@ -29,6 +31,8 @@ class Account(Binance):
         Get account API trading status detail.
     api_key_permissions(cls, recvWindow: int = 5000) -> tuple
         Get API key permissions.
+    system_status(cls) -> tuple
+        Retrieve the current system status.
     """
     @classmethod
     def info(cls, recvWindow: int = 5000) -> tuple:
@@ -79,7 +83,7 @@ class Account(Binance):
         return inst.submit()
     
     @classmethod
-    def daily_snapshot(cls, snapshotType: str, startTime: int = None, endTime: int = None, limit: int = 7, recvWindow: int = 5000) -> tuple:
+    def daily_snapshot(cls, snapshotType: str, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 7, recvWindow: int = 5000) -> tuple:
         """
         Get daily account snapshot.
 
@@ -205,12 +209,12 @@ class Account(Binance):
     def api_key_permissions(cls, recvWindow: int = 5000) -> tuple:
         """
         Get API Key Permission.
-
+        
         Parameters
         ----------
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
+            
         Returns
         -------
         tuple
@@ -219,8 +223,39 @@ class Account(Binance):
         inst = cls()
         inst.url = f'{inst._base_sapi}/account/apiRestrictions'
         inst.rtype = "GET"
-
+        
         inst.payload = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
+        return inst.submit()
+    
+    @classmethod
+    def system_status(cls) -> tuple:
+        """
+        Retrieve the current system status.
+        
+        This method sends a GET request to the /system/status SAPI endpoint of the
+        Binance API to fetch the current system status.
+        
+        Returns
+        -------
+        tuple
+            The response from the Binance API containing the system status.
+        
+        API Notes
+        ---------
+        status:
+            0: normal, 1: system maintenance
+        msg:
+            "normal", "system_maintenance"
+        
+        Examples
+        --------
+        >>> Exchange.status()
+        (200, {"status": 0, "msg": "normal"})
+        """
+        inst = cls()
+        inst.url = f'{inst._base_sapi}/system/status'
+        inst.rtype = "GET"
+        
         return inst.submit()

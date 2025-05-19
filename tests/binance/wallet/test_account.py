@@ -1,10 +1,8 @@
 import os
 import json
-import pytest
 from unittest.mock import patch, MagicMock
 
 from binance_api.binance.wallet.account import Account
-from binance_api.errors import APIError
 
 class TestAccount:
     """Test suite for the Account class in the wallet module."""
@@ -382,3 +380,40 @@ class TestAccount:
         assert "timestamp=" in args[1]
         assert "signature=" in args[1]
         assert "X-MBX-APIKEY" in kwargs["headers"]
+    
+    @patch('urllib3.PoolManager')
+    @patch('urllib3.Timeout')
+    def test_system_status_success(self, mock_timeout, mock_pool_manager):
+        """Test the system_status method successfully retrieves the system status."""
+        # Set up mock response
+        mock_response = MagicMock()
+        mock_response.status = 200
+        sample_response = {
+            "status": 0,
+            "msg": "normal"
+        }
+        mock_response.data.decode.return_value = json.dumps(sample_response)
+
+        # Configure the mock timeout
+        mock_timeout_instance = MagicMock()
+        mock_timeout.return_value = mock_timeout_instance
+
+        # Configure the mock pool manager
+        mock_http = MagicMock()
+        mock_http.request.return_value = mock_response
+        mock_pool_manager.return_value = mock_http
+
+        # Call the system_status method
+        status, data = Account.system_status()
+
+        # Verify the results
+        assert status == 200
+        assert data == sample_response
+        assert data["status"] == 0
+        assert data["msg"] == "normal"
+
+        # Verify the mock was called correctly with the expected URL and parameters
+        mock_http.request.assert_called_once()
+        args, kwargs = mock_http.request.call_args
+        assert args[0] == "GET"
+        assert "/system/status" in args[1]
