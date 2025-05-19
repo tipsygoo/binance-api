@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 from binance_api.helpers import TimeStampMS
 
@@ -263,7 +265,7 @@ class Capital(Binance):
 
         return inst.submit()
     
-    @classmethod #FIXME IP restriction for this method why????
+    @classmethod #FIXME (400) Unfortunately, we are unable to provide services to users from our restricted countries (including IP addresses). With ESV#7 & #11
     def deposit_address(cls, coin: str, recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Fetch deposit address with network.
@@ -308,8 +310,8 @@ class Capital(Binance):
 
         return inst.submit()
 
-    @classmethod #FIXME IP restriction for this method why????
-    def deposit_address_list(cls, coin: str, network: str = None) -> tuple:
+    @classmethod #FIXME (400) Unfortunately, we are unable to provide services to users from our restricted countries (including IP addresses). With ESV#7 & #11
+    def deposit_address_list(cls, coin: str, network: Optional[str] = None) -> tuple:
         """
         Fetch deposit address list with network.
 
@@ -339,8 +341,8 @@ class Capital(Binance):
 
         return inst.submit()
 
-    @classmethod #FIXME IP restriction for this method why????
-    def one_click_arrival_deposit_apply(cls, depositId: str = None, txId: str = None, **kwargs) -> tuple:
+    @classmethod #FIXME (500) An unknown error occurred while processing the request.
+    def one_click_arrival_deposit_apply(cls, depositId: Optional[str] = None, txId: Optional[str] = None, **kwargs) -> tuple:
         """
         Apply deposit credit for expired address (One click arrival).
 
@@ -371,13 +373,13 @@ class Capital(Binance):
         inst = cls()
         inst.url = f'{inst._base_sapi}/capital/deposit/credit-apply'
         inst.rtype = "POST"
-
+        
         inst.payload = "" if not depositId else f'depositId={depositId}'
         inst.payload = inst.payload if not (txId and not depositId) else f'txId={txId}'
         if depositId or txId:
             inst.payload = inst.payload if not kwargs.get("subAccountId", False) else f'{inst.payload}&subAccountId={kwargs["subAccountId"]}'
             inst.payload = inst.payload if not kwargs.get("subUserId", False) else f'{inst.payload}&subUserId={kwargs["subUserId"]}'
-
+            
         payload_tail = f'timestamp={TimeStampMS.now()}'
         inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
         inst.signature()
