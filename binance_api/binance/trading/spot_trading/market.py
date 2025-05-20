@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 
 class SpotMarket(Binance):
@@ -14,33 +16,33 @@ class SpotMarket(Binance):
 
     Methods
     -------
-    orderbook(symbol: str, limit: int = None) -> tuple
+    orderbook(symbol: str, limit: Optional[int] = None) -> tuple
         Get market's orderbook (depth).
-    trades(symbol: str, limit: int = None) -> tuple
+    trades(symbol: str, limit: Optional[int] = None) -> tuple
         Get recent trades.
-    historical_trades(symbol: str, limit: int = None, fromId: int = None) -> tuple
+    historical_trades(symbol: str, limit: Optional[int] = None, fromId: Optional[int] = None) -> tuple
         Get older trades.
-    agg_trades(symbol: str, fromId: int = None, startTime: int = None, endTime: int = None, limit: int = None) -> tuple
+    agg_trades(symbol: str, fromId: Optional[int] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: Optional[int] = None) -> tuple
         Get compressed, aggregate trades.
-    klines(symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple
+    klines(symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple
         Get kline/candlestick bars for a symbol.
-    uiklines(symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple
+    uiklines(symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple
         Get modified kline data optimized for presentation of candlestick charts.
     avg_price(symbol: str) -> tuple
         Get current average price for a symbol.
-    ticker24hr(symbol: str = None, symbols: str = None, responseType = None) -> tuple
+    ticker24hr(symbol: Optional[str] = None, symbols: Optional[str] = None, responseType = None) -> tuple
         Retrieve all markets tickers for the last 24hr from exchange.
-    trading_day(symbol: str = None, symbols: str = None, timeZone: int = None, responseType: str = None) -> tuple
+    trading_day(symbol: Optional[str] = None, symbols: Optional[str] = None, timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple
         Get price change statistics for a trading day.
-    symbol_price(symbol: str = None, symbols: str = None) -> tuple
+    symbol_price(symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple
         Get the latest price for a symbol or symbols.
-    book_ticker(symbol: str = None, symbols: str = None) -> tuple
+    book_ticker(symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple
         Get the best price/qty on the order book for a symbol or symbols.
-    ticker(symbol: str = None, symbols: str = None, windowSize: str = None, responseType = None) -> tuple
+    ticker(symbol: Optional[str] = None, symbols: Optional[str] = None, windowSize: Optional[str] = None, responseType = None) -> tuple
         Get rolling window price change statistics.
     """
     @classmethod
-    def orderbook(cls, symbol: str, limit: int = None) -> tuple:
+    def orderbook(cls, symbol: str, limit: Optional[int] = None) -> tuple:
         """
         Get market's orderbook (depth).
 
@@ -69,7 +71,7 @@ class SpotMarket(Binance):
         return inst.submit()
     
     @classmethod
-    def trades(cls, symbol: str, limit: int = None) -> tuple:
+    def trades(cls, symbol: str, limit: Optional[int] = None) -> tuple:
         """
         Get recent trades.
 
@@ -98,7 +100,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def historical_trades(cls, symbol: str, limit: int = None, fromId: int = None) -> tuple:
+    def historical_trades(cls, symbol: str, limit: Optional[int] = None, fromId: Optional[int] = None) -> tuple:
         """
         Get older trades.
 
@@ -130,7 +132,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def agg_trades(cls, symbol: str, fromId: int = None, startTime: int = None, endTime: int = None, limit: int = None) -> tuple:
+    def agg_trades(cls, symbol: str, fromId: Optional[int] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: Optional[int] = None) -> tuple:
         """
         Get compressed, aggregate trades. Trades that fill at the same time, from the same taker order, with the same price will have the quantity aggregated.
 
@@ -170,7 +172,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def klines(cls, symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple:
+    def klines(cls, symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple:
         """
         Retrieve kline/candlestick bars for a symbol. Klines are uniquely identified by their open time.
 
@@ -229,7 +231,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def uiklines(cls, symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple:
+    def uiklines(cls, symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple:
         """
         Retrieve modified kline data optimized for candlestick chart presentation.
 
@@ -297,7 +299,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def ticker24hr(cls, symbol: str = None, symbols: str = None, responseType = None) -> tuple:
+    def ticker24hr(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, responseType = None) -> tuple:
         """
         Retrieve all market tickers for the last 24 hours from the exchange.
 
@@ -334,7 +336,7 @@ class SpotMarket(Binance):
         return inst.submit()
     
     @classmethod
-    def trading_day(cls, symbol: str = None, symbols: str = None, timeZone: int = None, responseType: str = None) -> tuple:
+    def trading_day(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple:
         """
         Get price change statistics for a trading day.
 
@@ -375,7 +377,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def symbol_price(cls, symbol: str = None, symbols: str = None) -> tuple:
+    def symbol_price(cls, symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple:
         """
         Get the latest price for a symbol or symbols.
 
@@ -410,7 +412,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def book_ticker(cls, symbol: str = None, symbols: str = None) -> tuple:
+    def book_ticker(cls, symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple:
         """
         Get the best price and quantity on the order book for a symbol or symbols.
 
@@ -441,7 +443,7 @@ class SpotMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def ticker(cls, symbol: str = None, symbols: str = None, windowSize: str = None, responseType = None) -> tuple:
+    def ticker(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, windowSize: Optional[str] = None, responseType = None) -> tuple:
         """
         Get rolling window price change statistics.
 

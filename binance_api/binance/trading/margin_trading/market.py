@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 from binance_api.helpers import TimeStampMS
 
@@ -19,7 +21,7 @@ class MarginMarket(Binance):
         return inst.submit()
 
     @classmethod
-    def all_cross_margin_pairs(cls, symbol: str = None) -> tuple:
+    def all_cross_margin_pairs(cls, symbol: Optional[str] = None) -> tuple:
         """
         """ 
         inst = cls()

@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 from binance_api.helpers import TimeStampMS
 
@@ -18,13 +20,13 @@ class SpotAccount(Binance):
     -------
     account(omitZeroBalances: bool = True, recvWindow: int = 5000) -> tuple
         Retrieve account information from the Binance API.
-    trade_list(symbol: str, orderId: int = None, startTime: int = None, endTime: int = None, fromId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    trade_list(symbol: str, orderId: Optional[int] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, fromId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve trade information for a specific account and symbol from the Binance API.
     unfilled_order_count(recvWindow: int = 5000) -> tuple
         Retrieve the user's unfilled order count for all intervals from the Binance API.
-    prevented_matches(symbol: str, preventedMatchId: int = None, orderId: str = None, fromPreventedMatchId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    prevented_matches(symbol: str, preventedMatchId: Optional[int] = None, orderId: Optional[str] = None, fromPreventedMatchId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve the list of orders that were expired due to Self-Trade Prevention (STP).
-    allocations(symbol: str, startTime: int = None, endTime: int = None, fromAllocationId: int = None, orderId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    allocations(symbol: str, startTime: Optional[int] = None, endTime: Optional[int] = None, fromAllocationId: Optional[int] = None, orderId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve allocations resulting from SOR (Smart Order Routing) order placement.
     commision_rates(symbol: str) -> tuple
         Retrieve the current account commission rates for a specific symbol from the Binance API.
@@ -60,7 +62,7 @@ class SpotAccount(Binance):
         return inst.submit()
     
     @classmethod
-    def trade_list(cls, symbol: str, orderId: int = None, startTime: int = None, endTime: int = None, fromId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def trade_list(cls, symbol: str, orderId: Optional[int] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, fromId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve trade information for a specific account and symbol from the Binance API.
 
@@ -133,7 +135,7 @@ class SpotAccount(Binance):
         return inst.submit()
 
     @classmethod
-    def prevented_matches(cls, symbol: str, preventedMatchId: int = None, orderId: str = None, fromPreventedMatchId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def prevented_matches(cls, symbol: str, preventedMatchId: Optional[int] = None, orderId: Optional[str] = None, fromPreventedMatchId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve the list of orders that were expired due to Self-Trade Prevention (STP).
 
@@ -179,7 +181,7 @@ class SpotAccount(Binance):
         return inst.submit()
     
     @classmethod
-    def allocations(cls, symbol: str, startTime: int = None, endTime: int = None, fromAllocationId: int = None, orderId: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def allocations(cls, symbol: str, startTime: Optional[int] = None, endTime: Optional[int] = None, fromAllocationId: Optional[int] = None, orderId: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve allocations resulting from SOR (Smart Order Routing) order placement.
 

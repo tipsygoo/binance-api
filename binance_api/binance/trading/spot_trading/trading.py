@@ -1,3 +1,5 @@
+from typing import Optional
+
 from binance_api.binance.auth import Binance
 from binance_api.helpers import TimeStampMS
 
@@ -16,41 +18,41 @@ class SpotTrading(Binance):
 
     Methods
     -------
-    new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Create a new order for a given symbol.
-    test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
+    test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
         Test new order creation and signature/recvWindow.
-    order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple
+    order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
         Check an order's status.
-    all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_orders(cls, symbol: str, orderId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve all account orders; active, canceled, or filled.
-    open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
+    open_orders(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
         Retrieve all open orders on a symbol.
-    cancel_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, newClientOrderId: str = None, cancelRestrictions: str = None, recvWindow: int = 5000) -> tuple
+    cancel_order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, cancelRestrictions: Optional[str] = None, recvWindow: int = 5000) -> tuple
         Cancel an active order.
     cancel_all_orders(cls, symbol: str, recvWindow: int = 5000) -> tuple
         Cancels all active orders on a symbol.
-    cancel_replace(cls, symbol: str, side: str, orderType: str, cancelReplaceMode: str, quantity: str, price: str = None, cancelOrderId: str = None, cancelOrigClientOrderId: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    cancel_replace(cls, symbol: str, side: str, orderType: str, cancelReplaceMode: str, quantity: str, price: Optional[str] = None, cancelOrderId: Optional[str] = None, cancelOrigClientOrderId: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Cancels an existing order and places a new order on the same symbol.
-    new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: str = None, belowPrice: str = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: Optional[str] = None, belowPrice: Optional[str] = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Creates an one-cancels-the-other (OCO) pair.
     new_order_list_oto(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingType: str, pendingSide: str, pendingQuantity: str, workingTimeInForce: str = 'GTC', pendingTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Creates an one-trigger-the-other (OTO) pair.
-    cancel_order_list(cls, symbol: str, orderListId: str = None, listClientOrderId: str = None, newClientOrderId: str = None, recvWindow: int = 5000) -> tuple
+    cancel_order_list(cls, symbol: str, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
         Cancels an entire order list.
-    order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple
+    order_list(cls, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
         Retrieves a specific order list based.
-    all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_order_list(cls, fromId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieves all order lists.
     open_order_list(cls, recvWindow: int = 5000) -> tuple
         Retrieves all open order lists.
-    new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
         Places an order using smart order routing (SOR).
-    test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
+    test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
         Test new order creation and signature/recvWindow using smart order routing (SOR).
     """
     @classmethod
-    def new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Create a new order for a given symbol.
 
@@ -132,7 +134,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
+    def test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
         """
         Test new order creation and signature/recvWindow.
 
@@ -201,7 +203,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
+    def order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple:
         """
         Check an order's status.
 
@@ -239,7 +241,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def all_orders(cls, symbol: str, orderId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieve all account orders; active, canceled, or filled.
 
@@ -285,7 +287,7 @@ class SpotTrading(Binance):
         return inst.submit()
     
     @classmethod
-    def open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple:
+    def open_orders(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple:
         """
         Retrieve all open orders on a symbol.
 
@@ -313,7 +315,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def cancel_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, newClientOrderId: str = None, cancelRestrictions: str = None, recvWindow: int = 5000) -> tuple:
+    def cancel_order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, cancelRestrictions: Optional[str] = None, recvWindow: int = 5000) -> tuple:
         """
         Cancel an active order.
 
@@ -382,7 +384,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def cancel_replace(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, cancelOrderId: str = None, cancelOrigClientOrderId: str = None, cancelReplaceMode: str = "STOP_ON_FAILURE", orderRateLimitExceededMode: str = "DO_NOTHING", timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def cancel_replace(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, cancelOrderId: Optional[str] = None, cancelOrigClientOrderId: Optional[str] = None, cancelReplaceMode: str = "STOP_ON_FAILURE", orderRateLimitExceededMode: str = "DO_NOTHING", timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Cancels an existing order and places a new order on the same symbol.
 
@@ -476,7 +478,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: str = None, belowPrice: str = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: Optional[str] = None, belowPrice: Optional[str] = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Creates an one-cancels-the-other (OCO) pair, where activation of one order immediately cancels the other.
 
@@ -725,7 +727,7 @@ class SpotTrading(Binance):
 
         if workingType in ["LIMIT", "LIMIT_MAKER"]:
             inst.payload = inst.payload if not kwargs.get("workingIcebergQty", False) else f'{inst.payload}&workingIcebergQty={kwargs["workingIcebergQty"]}'
-            inst.paylaod = inst.payload if not workingType == "LIMIT" else f'{inst.payload}&workingTimeInForce={workingTimeInForce}'
+            inst.payload = inst.payload if not workingType == "LIMIT" else f'{inst.payload}&workingTimeInForce={workingTimeInForce}'
         # Optional additional parameters for working order
         inst.payload = inst.payload if not kwargs.get("workingClientOrderId", False) else f'{inst.payload}&workingClientOrderId={kwargs["workingClientOrderId"]}'
         inst.payload = inst.payload if not kwargs.get("workingStrategyId", False) else f'{inst.payload}&workingStrategyId={kwargs["workingStrategyId"]}'
@@ -778,7 +780,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def cancel_order_list(cls, symbol: str, orderListId: str = None, listClientOrderId: str = None, newClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
+    def cancel_order_list(cls, symbol: str, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple:
         """
         Cancels an entire order list.
 
@@ -817,7 +819,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple:
+    def order_list(cls, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple:
         """
         Retrieves a specific order list based on provided optional parameters.
 
@@ -849,7 +851,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
+    def all_order_list(cls, fromId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple:
         """
         Retrieves all order lists based on provided optional parameters.
 
@@ -910,7 +912,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Places an order using smart order routing (SOR).
 
@@ -967,7 +969,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
+    def test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
         """
         Test new order creation and signature/recvWindow using smart order routing (SOR).
 
