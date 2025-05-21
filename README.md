@@ -71,12 +71,11 @@ binance_api/
 └── ...
 ```
 
+# License
+MIT License
+
 ## Next Steps
 
-#TODO after wallet, finish all trading, then staking, simple_earn, convert
+#TODO continue with all trading enpoints, then staking, simple_earn, convert
 
-#TODO Complete readme file
-
-#FIXME auth type error check.
-
-#FIXME still need to check how to handle the errors to log them in the main app. Check helper func.
+#TODO Complete readme file with more details about the project, usage examples, etc.
