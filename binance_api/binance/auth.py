@@ -44,6 +44,10 @@ class Binance:
         The public API key, loaded from environment variables.
     _secret : str
         The secret API key, loaded from environment variables.
+    _conn_timeout: int
+        The connect timeout for the HTTP request.
+    _read_timeout: int
+        The read timeout for the HTTP request.
 
     Methods
     -------
@@ -63,16 +67,18 @@ class Binance:
     BASE_URL = os.getenv("BINANCE_API_BASE_URL")
     def __init__(self) -> None:
         """Constructs a Binance object"""
-        self._url = None
-        self._rtype = None
-        self._payload = None
+        self._url = ""
+        self._rtype = ""
+        self._payload = ""
         self._header = {}
 
         self._base_api = f'https://{Binance.BASE_URL}/{Binance.API}'
         self._base_sapi = f'https://{Binance.BASE_URL}/{Binance.SAPI}'
 
-        self._key = os.getenv("BINANCE_PUBLIC_KEY")
-        self._secret = os.getenv("BINANCE_SECRET_KEY")
+        self._key = os.getenv("BINANCE_PUBLIC_KEY", "")
+        self._secret = os.getenv("BINANCE_SECRET_KEY", "")
+        self._conn_timeout = os.getenv("URL_CONNECT_TIMEOUT", 1)
+        self._read_timeout = os.getenv("URL_READ_TIMEOUT", 4)
 
     def __str__(self) -> str:
         """User-friendly output for a Binance object"""
@@ -99,7 +105,7 @@ class Binance:
         return self._rtype
 
     @rtype.setter
-    def rtype(self, value: str) -> str:
+    def rtype(self, value: str) -> None:
         if value not in ["GET", "POST", "DELETE"]:
             raise ValueError(f'{value} is not a valid request type')
         self._rtype = value
@@ -157,7 +163,7 @@ class Binance:
         451 (Eligibility)
         """
         http = urllib3.PoolManager(cert_reqs="CERT_REQUIRED", ca_certs=certifi.where())
-        timeout = urllib3.Timeout(connect=os.getenv("URL_CONNECT_TIMEOUT", 1), read=os.getenv("URL_READ_TIMEOUT", 4))
+        timeout = urllib3.Timeout(connect=int(self._conn_timeout), read=int(self._read_timeout))
 
         try:
             response = http.request(self._rtype, self._url, headers=self._header, timeout=timeout)
@@ -165,7 +171,9 @@ class Binance:
 
             if response.status != 200:
                 logging.error(f'API Error: {response.status}, {data["msg"]}')
-                raise APIError(response.status, data["msg"])
+
+                # return (response.status, data["msg"])
+                raise APIError(response.status, data["msg"]) # FIXME error message is not returned to be catched on the submit response
 
             return (response.status, data)
         

@@ -39,17 +39,19 @@ class TestBinance:
     def test_initialize_binance_object(self):
         """Test initializing a Binance object."""
         # Verify the object is created with expected default values
-        assert self.binance._url is None
-        assert self.binance._rtype is None
-        assert self.binance._payload is None
+        assert self.binance._url == ""
+        assert self.binance._rtype == ""
+        assert self.binance._payload == ""
         assert self.binance._header == {}
+        assert self.binance._conn_timeout == 1
+        assert self.binance._read_timeout == 4
         # Verify the object is initialized with correct base URLs
         assert self.binance._base_api == f'https://{Binance.BASE_URL}/{Binance.API}'
         assert self.binance._base_sapi == f'https://{Binance.BASE_URL}/{Binance.SAPI}'
         # Just check that the keys are set to some value, not the exact value
         assert self.binance._key is not None
         assert self.binance._secret is not None
-
+        
         # Verify class attributes are set from environment variables
         assert "api/v3" == Binance.API
         assert "sapi/v1" == Binance.SAPI
