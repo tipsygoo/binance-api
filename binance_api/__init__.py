@@ -12,5 +12,6 @@ from .binance.trading.spot_trading.trading import SpotTrading
 
 from .binance.trading.margin_trading.market import MarginMarket
 
-from .binance.wallet.capital import Capital
 from .binance.wallet.account import Account
+from .binance.wallet.asset import Asset
+from .binance.wallet.capital import Capital
