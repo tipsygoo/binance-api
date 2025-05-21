@@ -2,7 +2,7 @@ import os
 import json
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.wallet.account import Account
+from binance_api.client.wallet.account import Account
 
 class TestAccount:
     """Test suite for the Account class in the wallet module."""

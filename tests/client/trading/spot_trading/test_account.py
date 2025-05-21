@@ -3,7 +3,7 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.trading.spot_trading.account import SpotAccount
+from binance_api.client.trading.spot_trading.account import SpotAccount
 from binance_api.errors import APIError
 
 class TestSpotAccount:

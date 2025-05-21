@@ -3,7 +3,7 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.trading.margin_trading.market import MarginMarket
+from binance_api.client.trading.margin_trading.market import MarginMarket
 from binance_api.errors import APIError
 
 

@@ -1,7 +1,7 @@
 import os
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.wallet.capital import Capital
+from binance_api.client.wallet.capital import Capital
 
 
 class TestCapital:

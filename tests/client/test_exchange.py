@@ -2,7 +2,7 @@ import json
 import pytest
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.exchange import Exchange
+from binance_api.client.exchange import Exchange
 from binance_api.errors import APIError
 
 

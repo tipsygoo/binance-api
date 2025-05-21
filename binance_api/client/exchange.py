@@ -1,4 +1,4 @@
-from binance_api.binance.auth import Binance
+from binance_api.client.auth import Binance
 
 class Exchange(Binance):
     """

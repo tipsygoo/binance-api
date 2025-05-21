@@ -2,7 +2,7 @@ import os
 import json
 from unittest.mock import patch, MagicMock
 
-from binance_api.binance.trading.spot_trading.trading import SpotTrading
+from binance_api.client.trading.spot_trading.trading import SpotTrading
 
 
 class TestSpotTrading:
