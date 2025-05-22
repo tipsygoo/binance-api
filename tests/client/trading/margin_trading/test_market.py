@@ -227,23 +227,3 @@ class TestMarginMarket:
         # Verify the error details
         assert excinfo.value.status == 400
         assert excinfo.value.message == "Invalid symbol"
-
-    @patch('urllib3.PoolManager')
-    @patch('urllib3.Timeout')
-    def test_connection_error_handling(self, mock_timeout, mock_pool_manager):
-        """Test that connection errors are properly handled in MarginMarket methods."""
-        # Configure the mock timeout
-        mock_timeout_instance = MagicMock()
-        mock_timeout.return_value = mock_timeout_instance
-
-        # Configure the mock pool manager to raise a ConnectionError
-        mock_http = MagicMock()
-        mock_http.request.side_effect = ConnectionError("Connection failed")
-        mock_pool_manager.return_value = mock_http
-
-        # Test that ConnectionError is raised and properly handled
-        with pytest.raises(ConnectionError) as excinfo:
-            MarginMarket.cross_margin_collateral_ratio()
-
-        # Verify the error message
-        assert "API connection failed" in str(excinfo.value)

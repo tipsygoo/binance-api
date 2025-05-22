@@ -129,32 +129,6 @@ class TestMarket:
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
-    def test_invalid_symbol_parameter(self, mock_timeout, mock_pool_manager):
-        """Test that an invalid symbol parameter is handled correctly."""
-        # Set up mock response with an error
-        mock_response = MagicMock()
-        mock_response.status = 400
-        mock_response.data.decode.return_value = '{"code": -1121, "msg": "Invalid symbol"}'
-
-        # Configure the mock timeout
-        mock_timeout_instance = MagicMock()
-        mock_timeout.return_value = mock_timeout_instance
-
-        # Configure the mock pool manager
-        mock_http = MagicMock()
-        mock_http.request.return_value = mock_response
-        mock_pool_manager.return_value = mock_http
-
-        # Test that APIError is raised when calling with an invalid symbol
-        with pytest.raises(APIError) as excinfo:
-            SpotMarket.orderbook("INVALID-SYMBOL")
-
-        # Verify the error details
-        assert excinfo.value.status == 400
-        assert excinfo.value.message == "Invalid symbol"
-
-    @patch('urllib3.PoolManager')
-    @patch('urllib3.Timeout')
     def test_optional_parameters_handling(self, mock_timeout, mock_pool_manager):
         """Test that optional parameters are correctly added to the URL."""
         # Set up mock response
@@ -223,3 +197,29 @@ class TestMarket:
         assert "/ticker/price?symbols=" in args[1]
         assert "BTCUSDT" in args[1]
         assert "ETHUSDT" in args[1]
+    
+    @patch('urllib3.PoolManager')
+    @patch('urllib3.Timeout')
+    def test_api_error_handling(self, mock_timeout, mock_pool_manager):
+        """Test that an invalid symbol parameter is handled correctly."""
+        # Set up mock response with an error
+        mock_response = MagicMock()
+        mock_response.status = 400
+        mock_response.data.decode.return_value = '{"code": -1121, "msg": "Invalid symbol"}'
+
+        # Configure the mock timeout
+        mock_timeout_instance = MagicMock()
+        mock_timeout.return_value = mock_timeout_instance
+
+        # Configure the mock pool manager
+        mock_http = MagicMock()
+        mock_http.request.return_value = mock_response
+        mock_pool_manager.return_value = mock_http
+        
+        # Test that APIError is raised when calling with an invalid symbol
+        with pytest.raises(APIError) as excinfo:
+            SpotMarket.orderbook("INVALID-SYMBOL")
+            
+        # Verify the error details
+        assert excinfo.value.status == 400
+        assert excinfo.value.message == "Invalid symbol"

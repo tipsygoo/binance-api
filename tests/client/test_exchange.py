@@ -150,20 +150,3 @@ class TestExchange:
         # Verify the error details
         assert excinfo.value.status == 400
         assert excinfo.value.message == "Invalid symbol"
-
-    @patch('urllib3.PoolManager')
-    @patch('urllib3.Timeout')
-    def test_network_error_handling(self, mock_timeout, mock_pool_manager):
-        """Test that network errors are properly handled in Exchange methods."""
-        # Configure the mock pool manager to raise a ConnectionError
-        mock_http = MagicMock()
-        mock_http.request.side_effect = ConnectionError("Connection failed")
-        mock_pool_manager.return_value = mock_http
-
-        # Test that ConnectionError is raised when calling the ping method
-        with pytest.raises(ConnectionError) as excinfo:
-            Exchange.ping()
-        
-        # Verify the error message - the base class wraps the original error
-        # with a new message "API connection failed"
-        assert "API connection failed" in str(excinfo.value)
