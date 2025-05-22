@@ -1,7 +1,7 @@
 import os
 
 import json
-import logging
+import logging # FIXME log to python loging or to customized log file?
 import hmac, hashlib
 import urllib3, certifi
 
@@ -171,12 +171,12 @@ class Binance:
 
             if response.status != 200:
                 logging.error(f'API Error: {response.status}, {data["msg"]}')
-
-                # return (response.status, data["msg"])
-                raise APIError(response.status, data["msg"]) # FIXME error message is not returned to be catched on the submit response
+                raise APIError(response.status, data["msg"]) # FIXME this is not returning the error to be catched in the main script
+                # return (response.status, data["msg"]) 
 
             return (response.status, data)
         
         except ConnectionError as e:
             logging.error("API connection failed", exc_info=True)
-            raise ConnectionError("API connection failed") from e
+            raise ConnectionError("API connection failed") from e 
+            # return (None, None) # FIXME loggin or raise error?
