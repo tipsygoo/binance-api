@@ -177,3 +177,29 @@ class TestBinance:
         # Verify the error details
         assert excinfo.value.status == 400
         assert excinfo.value.message == "Invalid symbol"
+    
+    @patch('urllib3.PoolManager')
+    @patch('urllib3.Timeout')
+    def test_network_error_handling(self, mock_timeout, mock_pool_manager):
+        """Test that network errors are properly handled."""
+        # Configure the mock timeout
+        mock_timeout_instance = MagicMock()
+        mock_timeout.return_value = mock_timeout_instance
+        
+        # Configure the mock pool manager to raise a ConnectionError
+        mock_http = MagicMock()
+        mock_http.request.side_effect = ConnectionError("Connection failed")
+        mock_pool_manager.return_value = mock_http
+
+        # Set up the Binance object
+        self.binance._url = "https://api.binance.com/api/v3/ping"
+        self.binance._rtype = "GET"
+        self.binance._header = {}
+
+        # Test that ConnectionError is raised when calling the API
+        with pytest.raises(ConnectionError) as excinfo:
+            self.binance.submit()
+        
+        # Verify the error message - the base class wraps the original error
+        # with a new message "API connection failed"
+        assert "API connection failed" in str(excinfo.value)
