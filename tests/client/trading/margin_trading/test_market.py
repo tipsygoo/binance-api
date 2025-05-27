@@ -635,7 +635,7 @@ class TestMarginMarket:
         mock_pool_manager.return_value = mock_http
 
         # Call the available_inventory method with type
-        status, data = MarginMarket.available_inventory(invType="MARGIN")
+        status, data = MarginMarket.available_inventory(marginMode="MARGIN")
 
         # Verify the results
         assert status == 200

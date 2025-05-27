@@ -32,7 +32,7 @@ class MarginMarket(Binance):
         Retrieve isolated margin tier data from the Binance API.
     price_index(cls, symbol: str, recvWindow: int = 5000) -> tuple
         Retrieve the price index for a given symbol from the Binance API.
-    available_inventory(cls, invType: str, recvWindow: int = 5000) -> tuple
+    available_inventory(cls, marginMode: str, recvWindow: int = 5000) -> tuple
         Retrieve available inventory for margin or isolated margin from the Binance API.
     leverage_bracket(cls, recvWindow: int = 5000) -> tuple
         Retrieve leverage bracket information from the Binance API.
@@ -247,17 +247,17 @@ class MarginMarket(Binance):
         return inst.submit()
     
     @classmethod
-    def available_inventory(cls, invType: str, recvWindow: int = 5000) -> tuple:
+    def available_inventory(cls, marginMode: str, recvWindow: int = 5000) -> tuple:
         """
         Retrieve available inventory for margin or isolated margin from the Binance API.
 
         This method sends a GET request to the Binance API to fetch information about available inventory.
-        The inventory type can be either MARGIN or ISOLATED.
+        The margin mode can be either MARGIN or ISOLATED.
 
         Parameters
         ----------
-        invType : str
-            The type of inventory to retrieve, either 'MARGIN' or 'ISOLATED'.
+        marginMode : str
+            The type of the account to query from, either 'MARGIN' or 'ISOLATED'.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
@@ -270,7 +270,7 @@ class MarginMarket(Binance):
         inst.url = f'{inst._base_sapi}/margin/available-inventory'
         inst.rtype = "GET"
 
-        inst.payload = f'type={invType}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
+        inst.payload = f'type={marginMode}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
