@@ -11,6 +11,7 @@ from .client.trading.spot_trading.market import SpotMarket
 from .client.trading.spot_trading.trading import SpotTrading
 
 from .client.trading.margin_trading.market import MarginMarket
+from .client.trading.margin_trading.account import MarginAccount
 
 from .client.wallet.account import Account
 from .client.wallet.asset import Asset
