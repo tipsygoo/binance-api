@@ -346,7 +346,7 @@ class SpotMarket(Binance):
         ----------
         symbol : str, optional
             The symbol for which to get the price change statistics. Cannot be used in combination with the symbols parameter.
-        symbols : list, optional
+        symbols : list, optional # TODO: check and validate this lists
             A list of symbols for which to get the price change statistics. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
         timeZone : int, optional
             The time zone for the statistics. Default is 0 (UTC). Supported values are in hours and minutes (e.g., -1:00, 05:45) or only hours (e.g., 0, 8, 4). Accepted range is strictly [-12:00 to +14:00] inclusive.
