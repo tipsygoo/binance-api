@@ -318,11 +318,11 @@ class Asset(Binance):
         inst.url = f'{inst._base_sapi}/bnbBurn'
         inst.rtype = "POST"
 
-        inst.payload = "" if spotBNBBurn == None else f'spotBNBBurn={str(spotBNBBurn).lower()}'
-        inst.payload = inst.payload if interestBNBBurn == None else f'{inst.payload}{"" if not inst.payload else "&"}interestBNBBurn={str(interestBNBBurn).lower()}'
+        inst.payload = f'recvWindow={recvWindow}'
+        inst.payload = inst.payload if spotBNBBurn == None else f'{inst.payload}&spotBNBBurn={str(spotBNBBurn).lower()}'
+        inst.payload = inst.payload if interestBNBBurn == None else f'{inst.payload}&interestBNBBurn={str(interestBNBBurn).lower()}'
 
-        payload_tail = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
-        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
+        inst.payload = f'{inst.payload}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -409,11 +409,11 @@ class Asset(Binance):
         inst.url = f'{inst._base_sapi}/asset/dribblet'
         inst.rtype = "GET"
 
-        inst.payload = "" if not startTime else f'startTime={startTime}'
-        inst.payload = inst.payload if not endTime else f'{inst.payload}{"" if not inst.payload else "&"}endTime={endTime}'
+        inst.payload = f'recvWindow={recvWindow}'
+        inst.payload = inst.payload if not startTime else f'{inst.payload}&startTime={startTime}'
+        inst.payload = inst.payload if not endTime else f'{inst.payload}&endTime={endTime}'
 
-        payload_tail = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
-        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
+        inst.payload = f'{inst.payload}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()

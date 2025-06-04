@@ -374,14 +374,13 @@ class Capital(Binance):
         inst.url = f'{inst._base_sapi}/capital/deposit/credit-apply'
         inst.rtype = "POST"
         
-        inst.payload = "" if not depositId else f'depositId={depositId}'
+        inst.payload = inst.payload if not depositId else f'depositId={depositId}'
         inst.payload = inst.payload if not (txId and not depositId) else f'txId={txId}'
         if depositId or txId:
             inst.payload = inst.payload if not kwargs.get("subAccountId", False) else f'{inst.payload}&subAccountId={kwargs["subAccountId"]}'
             inst.payload = inst.payload if not kwargs.get("subUserId", False) else f'{inst.payload}&subUserId={kwargs["subUserId"]}'
             
-        payload_tail = f'timestamp={TimeStampMS.now()}'
-        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
+        inst.payload = f'timestamp={TimeStampMS.now()}' if not inst.payload else f'{inst.payload}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()

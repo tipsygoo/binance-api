@@ -841,11 +841,11 @@ class SpotTrading(Binance):
         inst.url = f'{inst._base_api}/orderList'
         inst.rtype = "GET"
 
-        inst.payload = "" if not orderListId else f'orderListId={orderListId}'
-        inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'listClientOrderId={listClientOrderId}'
+        inst.payload = f'recvWindow={recvWindow}'
+        inst.payload = inst.payload if not orderListId else f'{inst.payload}&orderListId={orderListId}'
+        inst.payload = inst.payload if not (listClientOrderId and not orderListId) else f'{inst.payload}&listClientOrderId={listClientOrderId}'
 
-        payload_tail = f'recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
-        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
+        inst.payload = f'{inst.payload}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()
@@ -877,12 +877,12 @@ class SpotTrading(Binance):
         inst.url = f'{inst._base_api}/allOrderList'
         inst.rtype = "GET"
 
-        inst.payload = "" if not fromId else f'fromId={fromId}'
-        inst.payload = inst.payload if not (startTime and not fromId) else f'startTime={startTime}'
-        inst.payload = inst.payload if not (endTime and not fromId) else f'{inst.payload}{"" if not inst.payload else "&"}endTime={endTime}'
+        inst.payload = f'limit={limit}&recvWindow={recvWindow}'
+        inst.payload = inst.payload if not fromId else f'{inst.payload}&fromId={fromId}'
+        inst.payload = inst.payload if not (startTime and not fromId) else f'{inst.payload}&startTime={startTime}'
+        inst.payload = inst.payload if not (endTime and not fromId) else f'{inst.payload}&endTime={endTime}'
 
-        payload_tail = f'limit={limit}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
-        inst.payload = payload_tail if not inst.payload else f'{inst.payload}&{payload_tail}'
+        inst.payload = f'{inst.payload}&timestamp={TimeStampMS.now()}'
         inst.signature()
 
         return inst.submit()

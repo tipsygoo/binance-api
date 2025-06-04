@@ -76,7 +76,6 @@ MIT License
 
 ## Next Steps
 
-- `#TODO Remove payload_tail to simplify code.`
 - #TODO Continue with all trading enpoints, then staking, simple_earn, convert
 - #TODO Complete readme file with more details about the project, usage examples, etc.
 - #TODO Unit test, validate one specific error for each class. Not only invalid symbol error.
