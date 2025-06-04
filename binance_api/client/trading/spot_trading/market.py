@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, List
 
 from binance_api.client.auth import Binance
 
@@ -30,15 +30,15 @@ class SpotMarket(Binance):
         Get modified kline data optimized for presentation of candlestick charts.
     avg_price(symbol: str) -> tuple
         Get current average price for a symbol.
-    ticker24hr(symbol: Optional[str] = None, symbols: Optional[str] = None, responseType = None) -> tuple
+    ticker24hr(symbol: Optional[str] = None, symbols: List[str] = [], responseType = None) -> tuple
         Retrieve all markets tickers for the last 24hr from exchange.
-    trading_day(symbol: Optional[str] = None, symbols: Optional[str] = None, timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple
+    trading_day(symbol: Optional[str] = None, symbols: List[str] = [], timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple
         Get price change statistics for a trading day.
-    symbol_price(symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple
+    symbol_price(symbol: Optional[str] = None, symbols: List[str] = []) -> tuple
         Get the latest price for a symbol or symbols.
-    book_ticker(symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple
+    book_ticker(symbol: Optional[str] = None, symbols: List[str] = []) -> tuple
         Get the best price/qty on the order book for a symbol or symbols.
-    ticker(symbol: Optional[str] = None, symbols: Optional[str] = None, windowSize: Optional[str] = None, responseType = None) -> tuple
+    ticker(symbol: Optional[str] = None, symbols: List[str] = [], windowSize: Optional[str] = None, responseType = None) -> tuple
         Get rolling window price change statistics.
     """
     @classmethod
@@ -64,9 +64,11 @@ class SpotMarket(Binance):
         (200, {"lastUpdateId": 1027024, "bids": [["4.00000000","431.00000000"]],"asks": [["4.00000200","12.00000000"]]})
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/depth?symbol={symbol}'
-        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
+        inst.url = f'{inst._base_api}/depth'
         inst.rtype = "GET"
+
+        inst.url = f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'      
 
         return inst.submit()
     
@@ -93,10 +95,12 @@ class SpotMarket(Binance):
         (200, [{"id": 28457, "price": "4.00000100", "qty": "12.00000000", "quoteQty": "48.000012", "time": 1499865549590, "isBuyerMaker": true, "isBestMatch": true}, ...])
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/trades?symbol={symbol}'
-        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
+        inst.url = f'{inst._base_api}/trades'
         inst.rtype = "GET"
 
+        inst.url = f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
+        
         return inst.submit()
 
     @classmethod
@@ -124,11 +128,13 @@ class SpotMarket(Binance):
         (200, [{"id": 28457, "price": "4.00000100", "qty": "12.00000000", "quoteQty": "48.000012", "time": 1499865549590, "isBuyerMaker": true, "isBestMatch": true}, ...])
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/historicalTrades?symbol={symbol}'
-        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
-        inst.url = inst.url if not fromId else f'{inst.url}&fromId={str(fromId)}'
+        inst.url = f'{inst._base_api}/historicalTrades'
         inst.rtype = "GET"
 
+        inst.url = f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
+        inst.url = inst.url if not fromId else f'{inst.url}&fromId={str(fromId)}'
+        
         return inst.submit()
 
     @classmethod
@@ -162,13 +168,15 @@ class SpotMarket(Binance):
         (200, [{"a": 26129, "p": "0.01633102", "q": "4.70443515", "f": 27781, "l": 27781, "T": 1498793709153, "m": true, "M": true}, ...])
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/aggTrades?symbol={symbol}'
+        inst.url = f'{inst._base_api}/aggTrades'
+        inst.rtype = "GET"
+
+        inst.url = f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not fromId else f'{inst.url}&fromId={str(fromId)}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
-        inst.rtype = "GET"
-
+        
         return inst.submit()
 
     @classmethod
@@ -221,12 +229,14 @@ class SpotMarket(Binance):
         (200, [[1499040000000, "0.01634790", "0.80000000", "0.01575800", "0.01577100", "148976.11427815", 1499644799999, "2434.19055334", 308, "1756.87402397", "28.46694368", "0"], ...])
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/klines?symbol={symbol}&interval={interval}'
+        inst.url = f'{inst._base_api}/klines'
+        inst.rtype = "GET"
+
+        inst.url = f'{inst.url}?symbol={symbol}&interval={interval}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
         inst.url = inst.url if not timeZone else f'{inst.url}&timeZone={str(timeZone)}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
-        inst.rtype = "GET"
 
         return inst.submit()
 
@@ -263,13 +273,15 @@ class SpotMarket(Binance):
         (200, [[1499040000000, "0.01634790", "0.80000000", "0.01575800", "0.01577100", "148976.11427815", 1499644799999, "2434.19055334", 308, "1756.87402397", "28.46694368", "0"], ...])
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/uiKlines?symbol={symbol}&interval={interval}'
+        inst.url = f'{inst._base_api}/uiKlines'
+        inst.rtype = "GET"
+
+        inst.url = f'{inst.url}?symbol={symbol}&interval={interval}'
         inst.url = inst.url if not startTime else f'{inst.url}&startTime={str(startTime)}'
         inst.url = inst.url if not endTime else f'{inst.url}&endTime={str(endTime)}'
         inst.url = inst.url if not timeZone else f'{inst.url}&timeZone={str(timeZone)}'
         inst.url = inst.url if not limit else f'{inst.url}&limit={str(limit)}'
-        inst.rtype = "GET"
-
+        
         return inst.submit()
 
     @classmethod
@@ -293,24 +305,27 @@ class SpotMarket(Binance):
         (200, {"mins": 5, "price": "9.35751834", "closeTime": 1694061154503})
         """
         inst = cls()
-        inst.url = f'{inst._base_api}/avgPrice?symbol={symbol}'
+        inst.url = f'{inst._base_api}/avgPrice'
         inst.rtype = "GET"
+
+        inst.url = f'{inst.url}?symbol={symbol}'
 
         return inst.submit()
 
     @classmethod
-    def ticker24hr(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, responseType = None) -> tuple:
+    def ticker24hr(cls, symbol: Optional[str] = None, symbols: List[str] = [], responseType = None) -> tuple:
         """
         Retrieve all market tickers for the last 24 hours from the exchange.
 
-        This method fetches the 24-hour ticker price change statistics for a specified symbol or symbols. If no symbol or symbols are provided, it returns the statistics for all symbols.
+        This method fetches the 24-hour ticker price change statistics for a specified symbol or symbols.
+        If no symbol or symbols are provided, it returns the statistics for all symbols.
 
         Parameters
         ----------
         symbol : str, optional
             The symbol for which to get the 24-hour ticker price change statistics. Cannot be used in combination with the symbols parameter.
-        symbols : str, optional
-            A list of symbols for which to get the 24-hour ticker price change statistics. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
+        symbols : list, optional
+            A list of symbols for which to get the 24-hour ticker price change statistics.
         responseType : str, optional
             The type of response to return. Supported values are FULL or MINI. If not provided, the default is FULL.
 
@@ -326,28 +341,32 @@ class SpotMarket(Binance):
         """
         inst = cls()
         inst.url = f'{inst._base_api}/ticker/24hr'
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
-        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not (responseType and any([symbol, symbols])) else f'{inst.url}&type={responseType}'
-        inst.url = inst.url if not (responseType and not any([symbol, symbols])) else f'{inst.url}?type={responseType}'
         inst.rtype = "GET"
+
+        symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
+
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol.upper()}'
+        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
+        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
+
+        inst.url = inst.url if not (responseType and any([symbol, symbols])) else f'{inst.url}&type={responseType}'
 
         return inst.submit()
     
     @classmethod
-    def trading_day(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple:
+    def trading_day(cls, symbol: Optional[str] = None, symbols: List[str] = [], timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple:
         """
         Get price change statistics for a trading day.
 
-        This method retrieves the price change statistics for a trading day for a specified symbol or symbols. If no symbol or symbols are provided, it returns the statistics for all symbols.
+        This method retrieves the price change statistics for a trading day for a specified symbol or symbols.
+        If no symbol or symbols are provided, it returns the statistics for all symbols.
 
         Parameters
         ----------
         symbol : str, optional
             The symbol for which to get the price change statistics. Cannot be used in combination with the symbols parameter.
-        symbols : list, optional # TODO: check and validate this lists
-            A list of symbols for which to get the price change statistics. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
+        symbols : list, optional
+            A list of symbols for which to get the price change statistics.
         timeZone : int, optional
             The time zone for the statistics. Default is 0 (UTC). Supported values are in hours and minutes (e.g., -1:00, 05:45) or only hours (e.g., 0, 8, 4). Accepted range is strictly [-12:00 to +14:00] inclusive.
         responseType : str, optional
@@ -365,19 +384,21 @@ class SpotMarket(Binance):
         """
         inst = cls()
         inst.url = f'{inst._base_api}/ticker/tradingDay'
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
-        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not (timeZone and any([symbol, symbols])) else f'{inst.url}&timeZone={str(timeZone)}'
-        inst.url = inst.url if not (timeZone and not any([symbol, symbols])) else f'{inst.url}?timeZone={str(timeZone)}'
-        inst.url = inst.url if not (responseType and any([symbol, symbols, timeZone])) else f'{inst.url}&type={responseType}'
-        inst.url = inst.url if not (responseType and not any([symbol, symbols, timeZone])) else f'{inst.url}?type={responseType}'
         inst.rtype = "GET"
+
+        symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
+
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
+        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
+
+        inst.url = inst.url if not (timeZone and any([symbol, symbols])) else f'{inst.url}&timeZone={str(timeZone)}'
+        inst.url = inst.url if not (responseType and any([symbol, symbols])) else f'{inst.url}&type={responseType}'
 
         return inst.submit()
 
     @classmethod
-    def symbol_price(cls, symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple:
+    def symbol_price(cls, symbol: Optional[str] = None, symbols: List[str] = []) -> tuple:
         """
         Get the latest price for a symbol or symbols.
 
@@ -388,7 +409,7 @@ class SpotMarket(Binance):
         symbol : str, optional
             The symbol for which to get the latest price. Cannot be used in combination with the symbols parameter.
         symbols : list, optional
-            A list of symbols for which to get the latest prices. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
+            A list of symbols for which to get the latest prices.
 
         Returns
         -------
@@ -404,24 +425,29 @@ class SpotMarket(Binance):
         """
         inst = cls()
         inst.url = f'{inst._base_api}/ticker/price'
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
-        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
         inst.rtype = "GET"
+
+        symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
+
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
+        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
 
         return inst.submit()
 
     @classmethod
-    def book_ticker(cls, symbol: Optional[str] = None, symbols: Optional[str] = None) -> tuple:
+    def book_ticker(cls, symbol: Optional[str] = None, symbols: List[str] = []) -> tuple:
         """
         Get the best price and quantity on the order book for a symbol or symbols.
+
+        If neither parameter is sent, prices for all symbols will be returned in an array.
 
         Parameters
         ----------
         symbol : str, optional
-            The symbol for which to get the best price and quantity. Cannot be used in combination with the symbols parameter. If neither parameter is sent, prices for all symbols will be returned in an array.
+            The symbol for which to get the best price and quantity. Cannot be used in combination with the symbols parameter.
         symbols : list, optional
-            A list of symbols for which to get the best prices and quantities. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
+            A list of symbols for which to get the best prices and quantities.
 
         Returns
         -------
@@ -435,26 +461,29 @@ class SpotMarket(Binance):
         """
         inst = cls()
         inst.url = f'{inst._base_api}/ticker/bookTicker'
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
-        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
         inst.rtype = "GET"
 
+        symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
+
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
+        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
+        
         return inst.submit()
 
     @classmethod
-    def ticker(cls, symbol: Optional[str] = None, symbols: Optional[str] = None, windowSize: Optional[str] = None, responseType = None) -> tuple:
+    def ticker(cls, symbol: Optional[str] = None, symbols: List[str] = [], windowSize: Optional[str] = None, responseType = None) -> tuple:
         """
         Get rolling window price change statistics.
 
-        This method retrieves the price change statistics over a rolling window for a specified symbol or a list of symbols. If neither parameter is provided, it returns the statistics for all symbols.
+        This method retrieves the price change statistics over a rolling window for a specified symbol or a list of symbols.
 
         Parameters
         ----------
         symbol : str, optional
             The symbol for which to get the rolling window price change statistics. Cannot be used in combination with the symbols parameter.
         symbols : list, optional
-            A list of symbols for which to get the rolling window price change statistics. Examples of accepted format: ["BTCUSDT","BNBUSDT"] or %5B%22BTCUSDT%22,%22BNBUSDT%22%5D. Cannot be used in combination with the symbol parameter.
+            A list of symbols for which to get the rolling window price change statistics.
         windowSize : str, optional
             The size of the rolling window. Defaults to 1d if no parameter is provided. Supported values are:
                 - Minutes: 1m, 2m, ..., 59m
@@ -476,11 +505,15 @@ class SpotMarket(Binance):
         """
         inst = cls()
         inst.url = f'{inst._base_api}/ticker'
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
-        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbols}'
-        inst.url = inst.url if not windowSize else f'{inst.url}&windowSize={windowSize}'
-        inst.url = inst.url if not responseType else f'{inst.url}&type={responseType}'
         inst.rtype = "GET"
-        
+
+        symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
+
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
+        inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
+        inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
+
+        inst.url = inst.url if not (windowSize and any([symbol, symbols])) else f'{inst.url}&windowSize={windowSize}'
+        inst.url = inst.url if not (responseType and any([symbol, symbols])) else f'{inst.url}&type={responseType}'
+
         return inst.submit()

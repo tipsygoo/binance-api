@@ -180,7 +180,7 @@ class TestMarket:
         mock_pool_manager.return_value = mock_http
 
         # Call the symbol_price method with multiple symbols
-        symbols = '["BTCUSDT","ETHUSDT"]'
+        symbols = ["BTCUSDT","ETHUSDT"]
         status, data = SpotMarket.symbol_price(symbols=symbols)
 
         # Verify the results
