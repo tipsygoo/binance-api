@@ -19,19 +19,19 @@ class MarginOperations(Binance):
     -------
     next_hourly_interest_rate(cls, assets: List[str], isIsolated: bool, recvWindow: int = 5000) -> tuple
         Fetch the next hourly interest rate for specified assets.
-    interest_history(cls, asset: Optional[str] = None, isolatedSymbol: Optional[str] = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
+    interest_history(cls, asset: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the interest history for a specified asset.
-    borrow_repay(cls, asset: str, amount: str, transactionType: str, isIsolated: bool = False, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    borrow_repay(cls, asset: str, amount: str, transactionType: str, isIsolated: bool = False, symbol: str = None, recvWindow: int = 5000) -> tuple
         Execute a borrow or repay transaction for a specified asset.
-    borrow_repay_history(cls, transactionType: str, asset: Optional[str] = None, isolatedSymbol: Optional[str] = None , txId: Optional[str] = None, current: int = 1, size: int = 10, recvWindow: int = 5000) -> tuple
+    borrow_repay_history(cls, transactionType: str, asset: str = None, isolatedSymbol: str = None , txId: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000) -> tuple
         Retrieve the borrow and repay history for a specified asset.
-    interest_rate_history(cls, asset: str, vipLevel: Optional[int] = None, recvWindow: int = 5000, **kwargs) -> tuple
+    interest_rate_history(cls, asset: str, vipLevel: int = None, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the interest rate history for a specified asset.
-    max_borrowable(cls, asset: str, isolatedSymbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    max_borrowable(cls, asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve the maximum borrowable amount for a specified asset.
-    transfer_history(cls, asset: Optional[str] = None, transferType: Optional[str] = None, isolatedSymbol: Optional[str] = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
+    transfer_history(cls, asset: str = None, transferType: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the transfer history for a specified asset.
-    max_transferable(cls, asset: str, isolatedSymbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    max_transferable(cls, asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve the maximum transferable amount for a specified asset.
     """
     @classmethod
@@ -59,7 +59,7 @@ class MarginOperations(Binance):
         inst.url = f'{inst._base_sapi}/margin/next-hourly-interest-rate'
         inst.rtype = "GET"
 
-        inst.payload = f'assets={",".join([asset.upper() for  asset in assets])}&isIsolated={str(isIsolated).lower()}'
+        inst.payload = f'assets={",".join([a.upper() for a in assets])}&isIsolated={str(isIsolated).lower()}'
 
         inst.payload = f'{inst.payload}&recvWindow={recvWindow}&timestamp={TimeStampMS.now()}'
         inst.signature()
