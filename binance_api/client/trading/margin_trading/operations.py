@@ -82,7 +82,7 @@ class MarginOperations(Binance):
         current : int, optional
             The current page number for pagination, by default 1.
         size : int, optional
-            The number of records per page, by default 10.
+            The number of records per page. Default 10; miximum 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
@@ -181,7 +181,7 @@ class MarginOperations(Binance):
         current : int, optional
             The current page number for pagination, by default 1.
         size : int, optional
-            The number of records per page, by default 10.
+            The number of records per page. Default 10; miximum 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
@@ -300,7 +300,7 @@ class MarginOperations(Binance):
         current : int, optional
             The current page number for pagination, by default 1.
         size : int, optional
-            The number of records per page, by default 10.
+            The number of records per page. Default 10; miximum 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
