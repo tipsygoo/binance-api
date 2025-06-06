@@ -18,41 +18,41 @@ class SpotTrading(Binance):
 
     Methods
     -------
-    new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple
         Create a new order for a given symbol.
-    test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
+    test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = "GTC", recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
         Test new order creation and signature/recvWindow.
-    order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Check an order's status.
-    all_orders(cls, symbol: str, orderId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_orders(cls, symbol: str, orderId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieve all account orders; active, canceled, or filled.
-    open_orders(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    open_orders(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve all open orders on a symbol.
-    cancel_order(cls, symbol: str, orderId: Optional[str] = None, origClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, cancelRestrictions: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    cancel_order(cls, symbol: str, orderId: str = None, origClientOrderId: str = None, newClientOrderId: str = None, cancelRestrictions: str = None, recvWindow: int = 5000) -> tuple
         Cancel an active order.
     cancel_all_orders(cls, symbol: str, recvWindow: int = 5000) -> tuple
         Cancels all active orders on a symbol.
-    cancel_replace(cls, symbol: str, side: str, orderType: str, cancelReplaceMode: str, quantity: str, price: Optional[str] = None, cancelOrderId: Optional[str] = None, cancelOrigClientOrderId: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    cancel_replace(cls, symbol: str, side: str, orderType: str, cancelReplaceMode: str, quantity: str, price: str = None, cancelOrderId: str = None, cancelOrigClientOrderId: str = None, timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple
         Cancels an existing order and places a new order on the same symbol.
-    new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: Optional[str] = None, belowPrice: Optional[str] = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: str = None, belowPrice: str = None, aboveTimeInForce: str = "GTC", belowTimeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple
         Creates an one-cancels-the-other (OCO) pair.
-    new_order_list_oto(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingType: str, pendingSide: str, pendingQuantity: str, workingTimeInForce: str = 'GTC', pendingTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_order_list_oto(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingType: str, pendingSide: str, pendingQuantity: str, workingTimeInForce: str = "GTC", pendingTimeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple
         Creates an one-trigger-the-other (OTO) pair.
-    cancel_order_list(cls, symbol: str, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, newClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    cancel_order_list(cls, symbol: str, orderListId: str = None, listClientOrderId: str = None, newClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Cancels an entire order list.
-    order_list(cls, orderListId: Optional[str] = None, listClientOrderId: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    order_list(cls, orderListId: str = None, listClientOrderId: str = None, recvWindow: int = 5000) -> tuple
         Retrieves a specific order list based.
-    all_order_list(cls, fromId: Optional[str] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 500, recvWindow: int = 5000) -> tuple
+    all_order_list(cls, fromId: str = None, startTime: int = None, endTime: int = None, limit: int = 500, recvWindow: int = 5000) -> tuple
         Retrieves all order lists.
     open_order_list(cls, recvWindow: int = 5000) -> tuple
         Retrieves all open order lists.
-    new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple
+    new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple
         Places an order using smart order routing (SOR).
-    test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
+    test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: str = None, timeInForce: str = "GTC", recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple
         Test new order creation and signature/recvWindow using smart order routing (SOR).
     """
     @classmethod
-    def new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Create a new order for a given symbol.
 
@@ -63,19 +63,19 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being created.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         orderType : str
-            The type of the order, e.g., 'LIMIT', 'MARKET', 'STOP_LOSS', etc.
+            The type of the order, e.g., "LIMIT", "MARKET", "STOP_LOSS", etc.
         quantity : str
             The quantity of the asset to trade.
         price : str, optional
             The price at which to place the order, by default None.
         timeInForce : str, optional
-            The time in force for the order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as 'icebergQty', 'stopPrice', 'trailingDelta', etc.
+            Additional parameters for the order, such as "icebergQty", "stopPrice", "trailingDelta", etc.
 
         API Notes
         ---------
@@ -134,7 +134,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
+    def test_new_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = "GTC", recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
         """
         Test new order creation and signature/recvWindow.
 
@@ -145,21 +145,21 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being created.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         orderType : str
-            The type of the order, e.g., 'LIMIT', 'MARKET', 'STOP_LOSS', etc.
+            The type of the order, e.g., "LIMIT", "MARKET", "STOP_LOSS", etc.
         quantity : str
             The quantity of the asset to trade.
         price : str, optional
             The price at which to place the order, by default None.
         timeInForce : str, optional
-            The time in force for the order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         computeCommissionRates : bool, optional
             Indicates if the commission rates for the order should be computed, by default False.
         **kwargs : dict, optional
-            Additional parameters for the order, such as 'icebergQty', 'stopPrice', 'trailingDelta', etc.
+            Additional parameters for the order, such as "icebergQty", "stopPrice", "trailingDelta", etc.
 
         Returns
         -------
@@ -384,7 +384,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def cancel_replace(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, cancelOrderId: Optional[str] = None, cancelOrigClientOrderId: Optional[str] = None, cancelReplaceMode: str = "STOP_ON_FAILURE", orderRateLimitExceededMode: str = "DO_NOTHING", timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def cancel_replace(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, cancelOrderId: Optional[str] = None, cancelOrigClientOrderId: Optional[str] = None, cancelReplaceMode: str = "STOP_ON_FAILURE", orderRateLimitExceededMode: str = "DO_NOTHING", timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Cancels an existing order and places a new order on the same symbol.
 
@@ -397,9 +397,9 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being canceled and replaced.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         orderType : str
-            The type of the new order, e.g., 'LIMIT', 'MARKET', 'STOP_LOSS', etc.
+            The type of the new order, e.g., "LIMIT", "MARKET", "STOP_LOSS", etc.
         quantity : str
             The quantity of the asset to trade.
         price : str, optional
@@ -418,11 +418,11 @@ class SpotTrading(Binance):
             - CANCEL_ONLY: Will always cancel the order.
             By default DO_NOTHING.
         timeInForce : str, optional
-            The time in force for the new order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the new order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the new order, such as 'icebergQty', 'stopPrice', 'trailingDelta', etc.
+            Additional parameters for the new order, such as "icebergQty", "stopPrice", "trailingDelta", etc.
 
         Additional parameters:
         cancelNewClientOrderId: Used to uniquely identify this cancel. Automatically generated by default.
@@ -478,7 +478,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: Optional[str] = None, belowPrice: Optional[str] = None, aboveTimeInForce: str = 'GTC', belowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order_list_oco(cls, symbol: str, side: str, quantity: str, aboveType: str, belowType: str, abovePrice: Optional[str] = None, belowPrice: Optional[str] = None, aboveTimeInForce: str = "GTC", belowTimeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Creates an one-cancels-the-other (OCO) pair, where activation of one order immediately cancels the other.
 
@@ -487,7 +487,7 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being canceled and replaced.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         quantity : str
             The quantity of the asset to trade for the order list.
         aboveType : str
@@ -499,9 +499,9 @@ class SpotTrading(Binance):
         belowPrice : str, optional
             Can be used if belowType is STOP_LOSS_LIMIT , LIMIT_MAKER, or TAKE_PROFIT_LIMIT to specify the limit price. By default None.
         aboveTimeInForce : str, optional
-            The time in force for the above order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the above order, by default "GTC" (Good Till Cancelled).
         belowTimeInForce : str, optional
-            The time in force for the below order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the below order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
@@ -579,7 +579,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_order_list_oto(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingType: str, pendingSide: str, pendingQuantity: str, workingTimeInForce: str = 'GTC', pendingTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order_list_oto(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingType: str, pendingSide: str, pendingQuantity: str, workingTimeInForce: str = "GTC", pendingTimeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Creates an one-trigger-the-other (OTO) pair, were when the first order is fully filled triggers the second order.
 
@@ -590,21 +590,21 @@ class SpotTrading(Binance):
         workingType : str
             The type of the working order, supported values: LIMIT, LIMIT_MAKER
         workingSide : str
-            The side of the working order, either 'BUY' or 'SELL'.
+            The side of the working order, either "BUY" or "SELL".
         workingPrice : str
             The price at which to place the working order.
         workingQuantity : str
             The quantity of the asset to trade for the working order.
         pendingType : str
-            The type of the pending order, e.g., 'LIMIT', 'MARKET', 'STOP_LOSS', etc.
+            The type of the pending order, e.g., "LIMIT", "MARKET", "STOP_LOSS", etc.
         pendingSide : str
-            The side of the pending order, either 'BUY' or 'SELL'.
+            The side of the pending order, either "BUY" or "SELL".
         pendingQuantity : str
             The quantity of the asset to trade for the pending order.
         workingTimeInForce : str, optional
-            The time in force for the working order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the working order, by default "GTC" (Good Till Cancelled).
         pendingTimeInForce : str, optional
-            The time in force for the pending order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the pending order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
@@ -668,7 +668,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_order_list_otoco(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingSide: str, pendingQuantity: str, pendingAboveType: str, pendingBelowType: str, workingTimeInForce: str = 'GTC', pendingAboveTimeInForce: str = 'GTC', pendingBelowTimeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_order_list_otoco(cls, symbol: str, workingType: str, workingSide: str, workingPrice: str, workingQuantity: str, pendingSide: str, pendingQuantity: str, pendingAboveType: str, pendingBelowType: str, workingTimeInForce: str = "GTC", pendingAboveTimeInForce: str = "GTC", pendingBelowTimeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Creates an OTOCO (One-Triggers-One-Cancels-the-Other), an order list comprised of 3 orders.
 
@@ -679,13 +679,13 @@ class SpotTrading(Binance):
         workingType : str
             The type of the working order, supported values: LIMIT, LIMIT_MAKER
         workingSide : str
-            The side of the working order, either 'BUY' or 'SELL'.
+            The side of the working order, either "BUY" or "SELL".
         workingPrice : str
             The price at which to place the working order.
         workingQuantity : str
             The quantity of the asset to trade for the working order.
         pendingSide : str
-            The side of the pending order, either 'BUY' or 'SELL'.
+            The side of the pending order, either "BUY" or "SELL".
         pendingQuantity : str
             The quantity of the asset to trade for the working order.
         pendingAboveType : str
@@ -693,11 +693,11 @@ class SpotTrading(Binance):
         pendingBelowType : str
             The type of the pending below order, supported values: STOP_LOSS, STOP_LOSS_LIMIT, TAKE_PROFIT,TAKE_PROFIT_LIMIT
         workingTimeInForce : str, optional
-            The time in force for the working order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the working order, by default "GTC" (Good Till Cancelled).
         pendingAboveTimeInForce : str, optional
-            The time in force for the pending abover order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the pending abover order, by default "GTC" (Good Till Cancelled).
         pendingBelowTimeInForce : str, optional
-            The time in force for the pending below order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the pending below order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
@@ -912,7 +912,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, **kwargs) -> tuple:
+    def new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = "GTC", recvWindow: int = 5000, **kwargs) -> tuple:
         """
         Places an order using smart order routing (SOR).
 
@@ -921,7 +921,7 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being created.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         orderType : str
             The type of the order, accepted values: 'LIMIT' and 'MARKET'.
         quantity : str
@@ -929,7 +929,7 @@ class SpotTrading(Binance):
         price : str, optional
             The price at which to place the order, by default None.
         timeInForce : str, optional
-            The time in force for the order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
@@ -969,7 +969,7 @@ class SpotTrading(Binance):
         return inst.submit()
 
     @classmethod
-    def test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = 'GTC', recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
+    def test_new_sor_order(cls, symbol: str, side: str, orderType: str, quantity: str, price: Optional[str] = None, timeInForce: str = "GTC", recvWindow: int = 5000, computeCommissionRates: bool = False, **kwargs) -> tuple:
         """
         Test new order creation and signature/recvWindow using smart order routing (SOR).
 
@@ -980,7 +980,7 @@ class SpotTrading(Binance):
         symbol : str
             The symbol for which the order is being created.
         side : str
-            The side of the order, either 'BUY' or 'SELL'.
+            The side of the order, either "BUY" or "SELL".
         orderType : str
             The type of the order, accepted values: 'LIMIT' and 'MARKET'.
         quantity : str
@@ -988,7 +988,7 @@ class SpotTrading(Binance):
         price : str, optional
             The price at which to place the order, by default None.
         timeInForce : str, optional
-            The time in force for the order, by default 'GTC' (Good Till Cancelled).
+            The time in force for the order, by default "GTC" (Good Till Cancelled).
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         computeCommissionRates : bool, optional
