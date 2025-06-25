@@ -20,15 +20,15 @@ class MarginMarket(Binance):
     -------
     cross_margin_collateral_ratio(cls, recvWindow: int = 5000) -> tuple
         Retrieve the cross margin collateral ratio from the Binance API.
-    cross_margin_pairs(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    cross_margin_pairs(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve cross margin pairs from the Binance API.
-    isolated_margin_symbols(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_symbols(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin symbols from the Binance API.
-    margin_assets(cls, asset: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    margin_assets(cls, asset: str = None, recvWindow: int = 5000) -> tuple
         Retrieve margin assets from the Binance API.
     delist_schedule(cls, recvWindow: int = 5000) -> tuple
         Retrieve the assets that will be delisted from the Binance API.
-    isolated_margin_tier_data(cls, symbol: str, tier: Optional[int] = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_tier_data(cls, symbol: str, tier: int = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin tier data from the Binance API.
     price_index(cls, symbol: str, recvWindow: int = 5000) -> tuple
         Retrieve the price index for a given symbol from the Binance API.
@@ -195,7 +195,7 @@ class MarginMarket(Binance):
         ----------
         symbol : str
             The symbol for which to get isolated margin tier data.
-        tier : Optional[int], optional
+        tier : int, optional
             The tier level for which to get information. Default is None.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
