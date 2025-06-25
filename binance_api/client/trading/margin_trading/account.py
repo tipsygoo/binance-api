@@ -28,15 +28,15 @@ class MarginAccount(Binance):
         Enable an isolated margin account for a specific trading pair.
     cross_margin_account(cls, recvWindow: int = 5000) -> tuple
         Retrieve cross margin account details.
-    cross_margin_data(cls, vipLevel: Optional[int] = None, coin: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    cross_margin_data(cls, vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
         Retrieve cross margin data.
     isolated_account_limit(cls, recvWindow: int = 5000) -> tuple
         Retrieve the limit of isolated margin accounts.
-    isolated_margin_account(cls, symbol: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_account(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin account details.
-    isolated_margin_data(cls, vipLevel: Optional[int] = None, coin: Optional[str] = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_data(cls, vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin data.
-    capital_flow(cls, asset: Optional[str] = None, symbol: Optional[str] = None, transactionType: Optional[str] = None, limit: int = 500, recvWindow: int = 5000, **kwargs) -> tuple
+    capital_flow(cls, asset: str = None, symbol: str = None, transactionType: str = None, limit: int = 500, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve capital flow data for margin trading.
     """
     @classmethod
@@ -255,7 +255,7 @@ class MarginAccount(Binance):
 
         Parameters
         ----------
-        symbol : Optional[str], optional
+        symbol : str, optional
             Max 5 symbols can be sent; separated by ",". e.g. "BTCUSDT,BNBUSDT,ADAUSDT", by default None
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
