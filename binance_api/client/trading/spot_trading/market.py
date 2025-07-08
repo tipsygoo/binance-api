@@ -16,29 +16,29 @@ class SpotMarket(Binance):
 
     Methods
     -------
-    orderbook(symbol: str, limit: Optional[int] = None) -> tuple
+    orderbook(symbol: str, limit: int = None) -> tuple
         Get market's orderbook (depth).
-    trades(symbol: str, limit: Optional[int] = None) -> tuple
+    trades(symbol: str, limit: int = None) -> tuple
         Get recent trades.
-    historical_trades(symbol: str, limit: Optional[int] = None, fromId: Optional[int] = None) -> tuple
+    historical_trades(symbol: str, limit: int = None, fromId: int = None) -> tuple
         Get older trades.
-    agg_trades(symbol: str, fromId: Optional[int] = None, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: Optional[int] = None) -> tuple
+    agg_trades(symbol: str, fromId: int = None, startTime: int = None, endTime: int = None, limit: int = None) -> tuple
         Get compressed, aggregate trades.
-    klines(symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple
+    klines(symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple
         Get kline/candlestick bars for a symbol.
-    uiklines(symbol: str, interval: str, startTime: Optional[int] = None, endTime: Optional[int] = None, timeZone: Optional[int] = None, limit: Optional[int] = None) -> tuple
+    uiklines(symbol: str, interval: str, startTime: int = None, endTime: int = None, timeZone: int = None, limit: int = None) -> tuple
         Get modified kline data optimized for presentation of candlestick charts.
     avg_price(symbol: str) -> tuple
         Get current average price for a symbol.
-    ticker24hr(symbol: Optional[str] = None, symbols: List[str] = [], responseType = None) -> tuple
+    ticker24hr(symbol: str = None, symbols: list = [], responseType = None) -> tuple
         Retrieve all markets tickers for the last 24hr from exchange.
-    trading_day(symbol: Optional[str] = None, symbols: List[str] = [], timeZone: Optional[int] = None, responseType: Optional[str] = None) -> tuple
+    trading_day(symbol: str = None, symbols: list = [], timeZone: int = None, responseType: str = None) -> tuple
         Get price change statistics for a trading day.
-    symbol_price(symbol: Optional[str] = None, symbols: List[str] = []) -> tuple
+    symbol_price(symbol: str = None, symbols: list = []) -> tuple
         Get the latest price for a symbol or symbols.
-    book_ticker(symbol: Optional[str] = None, symbols: List[str] = []) -> tuple
+    book_ticker(symbol: str = None, symbols: list = []) -> tuple
         Get the best price/qty on the order book for a symbol or symbols.
-    ticker(symbol: Optional[str] = None, symbols: List[str] = [], windowSize: Optional[str] = None, responseType = None) -> tuple
+    ticker(symbol: str = None, symbols: list = [], windowSize: str = None, responseType = None) -> tuple
         Get rolling window price change statistics.
     """
     @classmethod
@@ -345,7 +345,7 @@ class SpotMarket(Binance):
 
         symbolsStr = symbols if not symbols else "["+",".join('"{}"'.format(s.upper()) for s in symbols)+"]"
 
-        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol.upper()}'
+        inst.url = inst.url if not (symbol and not symbols) else f'{inst.url}?symbol={symbol}'
         inst.url = inst.url if not (symbols and not symbol) else f'{inst.url}?symbols={symbolsStr}'
         inst.url = inst.url if not all([symbol, symbols]) else f'{inst.url}?symbols={symbolsStr}'
 
