@@ -17,21 +17,21 @@ class MarginOperations(Binance):
 
     Methods
     -------
-    next_hourly_interest_rate(cls, assets: List[str], isIsolated: bool, recvWindow: int = 5000) -> tuple
+    next_hourly_interest_rate(assets: list, isIsolated: bool, recvWindow: int = 5000) -> tuple
         Fetch the next hourly interest rate for specified assets.
-    interest_history(cls, asset: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
+    interest_history(asset: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the interest history for a specified asset.
-    borrow_repay(cls, asset: str, amount: str, transactionType: str, isIsolated: bool = False, symbol: str = None, recvWindow: int = 5000) -> tuple
+    borrow_repay(asset: str, amount: str, transactionType: str, isIsolated: bool = False, symbol: str = None, recvWindow: int = 5000) -> tuple
         Execute a borrow or repay transaction for a specified asset.
-    borrow_repay_history(cls, transactionType: str, asset: str = None, isolatedSymbol: str = None , txId: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000) -> tuple
+    borrow_repay_history(transactionType: str, asset: str = None, isolatedSymbol: str = None , txId: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000) -> tuple
         Retrieve the borrow and repay history for a specified asset.
-    interest_rate_history(cls, asset: str, vipLevel: int = None, recvWindow: int = 5000, **kwargs) -> tuple
+    interest_rate_history(asset: str, vipLevel: int = None, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the interest rate history for a specified asset.
-    max_borrowable(cls, asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
+    max_borrowable(asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve the maximum borrowable amount for a specified asset.
-    transfer_history(cls, asset: str = None, transferType: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
+    transfer_history(asset: str = None, transferType: str = None, isolatedSymbol: str = None, current: int = 1, size: int = 10, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve the transfer history for a specified asset.
-    max_transferable(cls, asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
+    max_transferable(asset: str, isolatedSymbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve the maximum transferable amount for a specified asset.
     """
     @classmethod
@@ -43,7 +43,7 @@ class MarginOperations(Binance):
 
         Parameters
         ----------
-        assets : List[str]
+        assets : list
             A list of asset symbols for which to fetch the interest rate.
         isIsolated : bool
             A boolean indicating whether the interest rate is for isolated margin (True) or cross margin (False).

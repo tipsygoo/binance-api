@@ -18,25 +18,25 @@ class MarginAccount(Binance):
 
     Methods
     -------
-    personal_level_info(cls, recvWindow: int = 5000) -> tuple
+    personal_level_info(recvWindow: int = 5000) -> tuple
         Retrieve personal margin level information.
-    adjust_cross_margin_max_leverage(cls, maxLeverage: int, recvWindow: int = 5000) -> tuple
+    adjust_cross_margin_max_leverage(maxLeverage: int, recvWindow: int = 5000) -> tuple
         Adjust the maximum leverage for cross margin trading.
-    disable_isolated_margin_account(cls, symbol: str, recvWindow: int = 5000) -> tuple
+    disable_isolated_margin_account(symbol: str, recvWindow: int = 5000) -> tuple
         Disable an isolated margin account for a specific trading pair.
-    enabled_isolated_margin_account(cls, symbol: str, recvWindow: int = 5000) -> tuple
+    enabled_isolated_margin_account(symbol: str, recvWindow: int = 5000) -> tuple
         Enable an isolated margin account for a specific trading pair.
-    cross_margin_account(cls, recvWindow: int = 5000) -> tuple
+    cross_margin_account(recvWindow: int = 5000) -> tuple
         Retrieve cross margin account details.
-    cross_margin_data(cls, vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
+    cross_margin_data(vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
         Retrieve cross margin data.
-    isolated_account_limit(cls, recvWindow: int = 5000) -> tuple
+    isolated_account_limit(recvWindow: int = 5000) -> tuple
         Retrieve the limit of isolated margin accounts.
-    isolated_margin_account(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_account(symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin account details.
-    isolated_margin_data(cls, vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_data(vipLevel: int = None, coin: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin data.
-    capital_flow(cls, asset: str = None, symbol: str = None, transactionType: str = None, limit: int = 500, recvWindow: int = 5000, **kwargs) -> tuple
+    capital_flow(asset: str = None, symbol: str = None, transactionType: str = None, limit: int = 500, recvWindow: int = 5000, **kwargs) -> tuple
         Retrieve capital flow data for margin trading.
     """
     @classmethod

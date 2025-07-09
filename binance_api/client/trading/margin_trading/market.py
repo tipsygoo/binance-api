@@ -18,23 +18,23 @@ class MarginMarket(Binance):
 
     Methods
     -------
-    cross_margin_collateral_ratio(cls, recvWindow: int = 5000) -> tuple
+    cross_margin_collateral_ratio(recvWindow: int = 5000) -> tuple
         Retrieve the cross margin collateral ratio from the Binance API.
-    cross_margin_pairs(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
+    cross_margin_pairs(symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve cross margin pairs from the Binance API.
-    isolated_margin_symbols(cls, symbol: str = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_symbols(symbol: str = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin symbols from the Binance API.
-    margin_assets(cls, asset: str = None, recvWindow: int = 5000) -> tuple
+    margin_assets(asset: str = None, recvWindow: int = 5000) -> tuple
         Retrieve margin assets from the Binance API.
-    delist_schedule(cls, recvWindow: int = 5000) -> tuple
+    delist_schedule(recvWindow: int = 5000) -> tuple
         Retrieve the assets that will be delisted from the Binance API.
-    isolated_margin_tier_data(cls, symbol: str, tier: int = None, recvWindow: int = 5000) -> tuple
+    isolated_margin_tier_data(symbol: str, tier: int = None, recvWindow: int = 5000) -> tuple
         Retrieve isolated margin tier data from the Binance API.
-    price_index(cls, symbol: str, recvWindow: int = 5000) -> tuple
+    price_index(symbol: str, recvWindow: int = 5000) -> tuple
         Retrieve the price index for a given symbol from the Binance API.
-    available_inventory(cls, marginMode: str, recvWindow: int = 5000) -> tuple
+    available_inventory(marginMode: str, recvWindow: int = 5000) -> tuple
         Retrieve available inventory for margin or isolated margin from the Binance API.
-    leverage_bracket(cls, recvWindow: int = 5000) -> tuple
+    leverage_bracket(recvWindow: int = 5000) -> tuple
         Retrieve leverage bracket information from the Binance API.
     """
     @classmethod
