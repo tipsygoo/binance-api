@@ -74,8 +74,10 @@ binance_api/
 # License
 MIT License
 
-## Next Steps
-
-- #TODO Continue with all trading enpoints, then staking, simple_earn, convert
-- #TODO Complete readme file with more details about the project, usage examples, etc.
-- #TODO Unit test, validate one specific error for each class. Not only invalid symbol error.
+## TODO
+- Remove "cls" params from class docstrings.
+- Remove kwargs description from doc strings and API notes, add kwargs to function params instead of in the doc string.
+- Test Spot and Margin orders with iceberg amount as some order type don't send TimeinForce param.
+- Continue with all trading enpoints, then staking, simple_earn, convert
+- Complete readme file with more details about the project, usage examples, etc.
+- Unit test, validate one specific error for each class. Not only invalid symbol error.
