@@ -102,7 +102,7 @@ class MarginSpecialKey(Binance):
         inst.payload = f'recvWindow={recvWindow}'
 
         inst.payload = inst.payload if not apiKey else f'{inst.payload}&apiKey={apiKey}'
-        inst.payload = inst.payload if not apiName else f'{inst.payload}&apiKey={apiKey}'
+        inst.payload = inst.payload if not apiName else f'{inst.payload}&apiName={apiName}'
         inst.payload = inst.payload if not symbol else f'{inst.payload}&symbol={symbol}'
 
         inst.payload = f'{inst.payload}&timestamp={TimeStampMS.now()}'
