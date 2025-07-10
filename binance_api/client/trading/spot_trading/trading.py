@@ -3,6 +3,7 @@ from typing import Optional
 from binance_api.client.auth import Binance
 from binance_api.helpers import TimeStampMS
 
+
 class SpotTrading(Binance):
     """
     A class for handling spot trading operations on the Binance API.

@@ -2,6 +2,7 @@ from typing import Optional, List
 
 from binance_api.client.auth import Binance
 
+
 class SpotMarket(Binance):
     """
     A class to interact with the Binance API for market data.
