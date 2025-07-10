@@ -3,8 +3,8 @@ from typing import Optional, List
 from binance_api.client.auth import Binance
 from binance_api.helpers import TimeStampMS
 
-# TODO create margin account to properly test this class
-class MarginOperations(Binance):
+
+class MarginOperations(Binance): # TODO activate margin account to properly test this class
     """
     Borrow, repay and transfer assets.
 
