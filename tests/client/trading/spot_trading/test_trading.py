@@ -85,17 +85,6 @@ class TestSpotTrading:
         assert args[0] == "POST"
         assert f"https://{SpotTrading.BASE_URL}/{SpotTrading.API}/order" in args[1]
 
-        # Check if payload is in the URL or in a separate parameter
-        # if len(args) > 2:
-        #     # Payload is a separate parameter
-        #     assert "symbol=BTCUSDT" in args[2]
-        #     assert "side=SELL" in args[2]
-        #     assert "type=LIMIT" in args[2]
-        #     assert "quantity=10.00000000" in args[2]
-        #     assert "price=0.00001234" in args[2]
-        #     assert "timeInForce=GTC" in args[2]
-        # else:
-        # Payload is part of the URL
         assert "symbol=BTCUSDT" in args[1]
         assert "side=SELL" in args[1]
         assert "type=LIMIT" in args[1]
@@ -138,17 +127,6 @@ class TestSpotTrading:
         assert args[0] == "POST"
         assert f"https://{SpotTrading.BASE_URL}/{SpotTrading.API}/order/test" in args[1]
 
-        # Check if payload is in the URL or in a separate parameter
-        # if len(args) > 2:
-        #     # Payload is a separate parameter
-        #     assert "symbol=BTCUSDT" in args[2]
-        #     assert "side=BUY" in args[2]
-        #     assert "type=MARKET" in args[2]
-        #     assert "quantity=5.00000000" in args[2]
-        #     assert "timeInForce" not in args[2]
-        #     assert "computeCommissionRates=false" in args[2]
-        # else:
-        # Payload is part of the URL
         assert "symbol=BTCUSDT" in args[1]
         assert "side=BUY" in args[1]
         assert "type=MARKET" in args[1]
@@ -449,14 +427,6 @@ class TestSpotTrading:
         assert args[0] == "POST"
         assert "orderList" in args[1]
 
-        # Check if payload is in the URL or in a separate parameter # TODO remove these conditions
-        # if len(args) > 2:
-        #     # Payload is a separate parameter
-        #     assert "symbol=BTCUSDT" in args[2]
-        #     assert "side=BUY" in args[2]
-        #     assert "quantity=1.00000000" in args[2]
-        # else:
-        # Payload is part of the URL
         assert "symbol=BTCUSDT" in args[1]
         assert "side=BUY" in args[1]
         assert "quantity=1.00000000" in args[1]
@@ -590,16 +560,6 @@ class TestSpotTrading:
         assert args[0] == "POST"
         assert "sor/order" in args[1]
         
-        # Check if payload is in the URL or in a separate parameter
-        # if len(args) > 2:
-        #     # Payload is a separate parameter
-        #     assert "symbol=BTCUSDT" in args[2]
-        #     assert "side=SELL" in args[2]
-        #     assert "type=LIMIT" in args[2]
-        #     assert "quantity=10.00000000" in args[2]
-        #     assert "price=0.00001234" in args[2]
-        # else:
-        # Payload is part of the URL
         assert "symbol=BTCUSDT" in args[1]
         assert "side=SELL" in args[1]
         assert "type=LIMIT" in args[1]
