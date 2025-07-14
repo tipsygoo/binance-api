@@ -75,8 +75,8 @@ class TestBinance:
 
     def test_set_invalid_request_type(self):
         """Test setting an invalid request type."""
-        with pytest.raises(ValueError, match="PUT is not a valid request type"):
-            self.binance.rtype = "PUT"
+        with pytest.raises(ValueError, match="REMOVE is not a valid request type"):
+            self.binance.rtype = "REMOVE"
 
     def test_set_and_get_payload(self):
         """Test setting and getting payload."""
