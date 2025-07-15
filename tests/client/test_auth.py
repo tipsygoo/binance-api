@@ -46,8 +46,8 @@ class TestBinance:
         assert self.binance._conn_timeout == 1
         assert self.binance._read_timeout == 4
         # Verify the object is initialized with correct base URLs
-        assert self.binance._base_api == f'https://{Binance.BASE_URL}/{Binance.API}'
-        assert self.binance._base_sapi == f'https://{Binance.BASE_URL}/{Binance.SAPI}'
+        assert self.binance._base_api == f'{Binance.BASE_URL}/{Binance.API}'
+        assert self.binance._base_sapi == f'{Binance.BASE_URL}/{Binance.SAPI}'
         # Just check that the keys are set to some value, not the exact value
         assert self.binance._key is not None
         assert self.binance._secret is not None
@@ -55,7 +55,7 @@ class TestBinance:
         # Verify class attributes are set from environment variables
         assert "api/v3" == Binance.API
         assert "sapi/v1" == Binance.SAPI
-        assert "api.binance.com" == Binance.BASE_URL
+        assert "https://api.binance.com" == Binance.BASE_URL
 
     def test_set_and_get_url(self):
         """Test setting and getting URL."""

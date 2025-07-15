@@ -14,7 +14,7 @@ class TestSpotTrading:
         self.mock_env = {
             "BINANCE_API": "api/v3",
             "BINANCE_SAPI": "sapi/v1",
-            "BINANCE_API_BASE_URL": "api.binance.com",
+            "BINANCE_API_BASE_URL": "https://api.binance.com",
             "BINANCE_PUBLIC_KEY": "test_public_key",
             "BINANCE_SECRET_KEY": "test_secret_key",
             "URL_CONNECT_TIMEOUT": "1",
@@ -83,7 +83,7 @@ class TestSpotTrading:
         mock_http.request.assert_called_once()
         args, kwargs = mock_http.request.call_args
         assert args[0] == "POST"
-        assert f"https://{SpotTrading.BASE_URL}/{SpotTrading.API}/order" in args[1]
+        assert f"{SpotTrading.BASE_URL}/{SpotTrading.API}/order" in args[1]
 
         assert "symbol=BTCUSDT" in args[1]
         assert "side=SELL" in args[1]
@@ -125,7 +125,7 @@ class TestSpotTrading:
         mock_http.request.assert_called_once()
         args, kwargs = mock_http.request.call_args
         assert args[0] == "POST"
-        assert f"https://{SpotTrading.BASE_URL}/{SpotTrading.API}/order/test" in args[1]
+        assert f"{SpotTrading.BASE_URL}/{SpotTrading.API}/order/test" in args[1]
 
         assert "symbol=BTCUSDT" in args[1]
         assert "side=BUY" in args[1]

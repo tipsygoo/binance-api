@@ -15,7 +15,7 @@ class TestSpotAccount:
         self.mock_env = {
             "BINANCE_API": "api/v3",
             "BINANCE_SAPI": "sapi/v1",
-            "BINANCE_API_BASE_URL": "api.binance.com",
+            "BINANCE_API_BASE_URL": "https://api.binance.com",
             "BINANCE_PUBLIC_KEY": "test_public_key",
             "BINANCE_SECRET_KEY": "test_secret_key",
             "URL_CONNECT_TIMEOUT": "1",

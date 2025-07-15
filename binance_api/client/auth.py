@@ -72,8 +72,8 @@ class Binance:
         self._payload = ""
         self._header = {}
 
-        self._base_api = f'https://{Binance.BASE_URL}/{Binance.API}'
-        self._base_sapi = f'https://{Binance.BASE_URL}/{Binance.SAPI}'
+        self._base_api = f'{Binance.BASE_URL}/{Binance.API}'
+        self._base_sapi = f'{Binance.BASE_URL}/{Binance.SAPI}'
 
         self._key = os.getenv("BINANCE_PUBLIC_KEY", "")
         self._secret = os.getenv("BINANCE_SECRET_KEY", "")
