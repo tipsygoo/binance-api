@@ -2,6 +2,8 @@
 
 A lightweight Python 3.10+ wrapper for Binance API and WebSocket endpoints, including trading, margin trading, wallet, simple earn, staking, and algorithmic trading support.
 
+Official Documentation: https://developers.binance.com/docs/binance-spot-api-docs/README
+
 ## Features
 
 - REST API support for:
