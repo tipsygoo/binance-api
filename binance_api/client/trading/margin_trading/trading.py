@@ -4,7 +4,7 @@ from binance_api.client.auth import Binance
 from binance_api.helpers import TimeStampMS
 
 
-class MarginTrading(Binance):
+class MarginTrading(Binance): # TODO test EndPoints 
     """
     A class for handling margin trading operations on the Binance API.
 
