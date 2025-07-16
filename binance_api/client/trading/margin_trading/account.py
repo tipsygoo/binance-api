@@ -318,23 +318,6 @@ class MarginAccount(Binance):
         data for the last 90 days and allows filtering by asset, symbol, and transaction type. Additional parameters
         such as startTime, endTime, and fromId can be provided for more specific queries.
 
-        Parameters
-        ----------
-        asset : str, optional
-            The asset for which to retrieve capital flow data, by default None.
-        symbol : str, optional
-            The trading pair symbol for which to retrieve capital flow data, by default None.
-        transactionType : str, optional
-            The type of transaction to filter the capital flow data, by default None.
-        limit : int, optional
-            The number of records to retrieve. Default is 500; maximum is 1000.
-        recvWindow : int, optional
-            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-        **kwargs : dict, optional
-            Additional parameters for the query, such as 'startTime', 'endTime', and 'fromId'.
-
-        API Notes
-        ---------
         Supported types:
             TRANSFER("Transfer")
             BORROW("Borrow")
@@ -353,10 +336,20 @@ class MarginAccount(Binance):
             COMMISSION_RETURN("Commission Return")
             SMALL_CONVERT("Small Convert")
 
-        Additional parameters:
-            startTime: The start time for the query, only supports querying data for the last 90 days.
-            endTime: The end time for the query.
-            fromId: If set, returns data with id > fromId. Otherwise, returns the latest data.
+        Parameters
+        ----------
+        asset : str, optional
+            The asset for which to retrieve capital flow data, by default None.
+        symbol : str, optional
+            The trading pair symbol for which to retrieve capital flow data, by default None.
+        transactionType : str, optional
+            The type of transaction to filter the capital flow data, by default None.
+        limit : int, optional
+            The number of records to retrieve. Default is 500; maximum is 1000.
+        recvWindow : int, optional
+            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
+        **kwargs : dict, optional
+            Additional parameters for the query, such as 'startTime', 'endTime', and 'fromId'.
 
         Returns
         -------

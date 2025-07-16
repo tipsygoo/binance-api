@@ -157,10 +157,6 @@ class SpotAccount(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
-        API Notes
-        ---------
-        Param 'preventedMatchId' or 'orderId' most be sent.
-
         Returns
         -------
         tuple
@@ -188,6 +184,17 @@ class SpotAccount(Binance):
         This method constructs a request to the Binance API to fetch allocations resulting from SOR order placement.
         It supports various combinations of parameters to filter the results based on symbol, time range, allocation ID, and order ID.
 
+        Supported parameter combinations and their priority when all parameters are sent:
+            1. symbol + orderId + fromAllocationId: allocations related to an order by allocation ID
+            2. symbol + fromAllocationId: allocations by allocation ID
+            3. symbol + orderId: allocations related to an order starting with the oldest
+            4. symbol + startTime + endTime: allocations within the time range
+            5. symbol + startTime: oldest allocations since startTime
+            6. symbol + endTime: newest allocations until endTime
+            7. symbol: allocations from oldest to newest
+
+        The time between startTime and endTime can't be longer than 24 hours.
+
         Parameters
         ----------
         symbol : str
@@ -204,19 +211,6 @@ class SpotAccount(Binance):
             The maximum number of allocations to fetch. Default is 500; maximum is 1000.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        Supported parameter combinations and their priority when all parameters are sent:
-        1. symbol + orderId + fromAllocationId: allocations related to an order by allocation ID
-        2. symbol + fromAllocationId: allocations by allocation ID
-        3. symbol + orderId: allocations related to an order starting with the oldest
-        4. symbol + startTime + endTime: allocations within the time range
-        5. symbol + startTime: oldest allocations since startTime
-        6. symbol + endTime: newest allocations until endTime
-        7. symbol: allocations from oldest to newest
-
-        The time between startTime and endTime can't be longer than 24 hours.
 
         Returns
         -------

@@ -73,6 +73,18 @@ class MarginOperations(Binance): # TODO activate margin account to properly test
 
         This method fetches the interest history for a given asset. If the `isolatedSymbol` is not provided, the data for cross margin will be returned.
 
+        The max interval between startTime and endTime is 30 days to ensure data correctness.
+        - If startTime and endTime are not sent, records of the last 7 days will be returned by default.
+        - If startTime is sent and endTime is not sent, records of [max(startTime, now-30d), now] will be returned.
+        - If startTime is not sent and endTime is sent, records of [endTime-7, endTime] will be returned.
+
+        Type in response has 4 enums:
+            - PERIODIC: Interest charged per hour.
+            - ON_BORROW: First interest charged on borrow.
+            - PERIODIC_CONVERTED: Interest charged per hour converted into BNB.
+            - ON_BORROW_CONVERTED: First interest charged on borrow converted into BNB.
+            - PORTFOLIO: Interest charged daily on the portfolio margin negative balance.
+
         Parameters
         ----------
         asset : str, optional
@@ -82,24 +94,11 @@ class MarginOperations(Binance): # TODO activate margin account to properly test
         current : int, optional
             The current page number for pagination, by default 1.
         size : int, optional
-            The number of records per page. Default 10; miximum 100.
+            The number of records per page. Default 10; maximum 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
             Additional parameters for the query, such as 'startTime' and 'endTime'.
-
-        API Notes
-        ---------
-        The max interval between startTime and endTime is 30 days. It is a MUST to ensure data correctness.
-        If startTime and endTime are not sent, records of the last 7 days will be returned by default.
-        If startTime is sent and endTime is not sent, records of [max(startTime, now-30d), now] will be returned.
-        If startTime is not sent and endTime is sent, records of [endTime-7, endTime] will be returned.
-        Type in response has 4 enums:
-            PERIODIC: Interest charged per hour.
-            ON_BORROW: First interest charged on borrow.
-            PERIODIC_CONVERTED: Interest charged per hour converted into BNB.
-            ON_BORROW_CONVERTED: First interest charged on borrow converted into BNB.
-            PORTFOLIO: Interest charged daily on the portfolio margin negative balance.
 
         Returns
         -------
@@ -168,6 +167,12 @@ class MarginOperations(Binance): # TODO activate margin account to properly test
 
         This method fetches the history of borrow and repay transactions for a given asset. If the `isolatedSymbol` is not provided, the data for cross margin will be returned.
 
+        The transaction history can be filtered by transaction type, asset, isolated symbol, and transaction ID.
+        - txId or startTime must be sent, txId takes precedence.
+        - If an asset is sent, data within 30 days before endTime. If an asset is not sent, data within 7 days before endTime.
+        - If neither startTime nor endTime is sent, the recent 7-day data will be returned. 
+        - startTime set as endTime - 7 days by default, endTime set as current time by default.
+
         Parameters
         ----------
         transactionType : str
@@ -184,13 +189,6 @@ class MarginOperations(Binance): # TODO activate margin account to properly test
             The number of records per page. Default 10; miximum 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        txId or startTime must be sent. txId takes precedence. Response in descending order.
-        If an asset is sent, data within 30 days before endTime; If an asset is not sent, data within 7 days before endTime.
-        If neither startTime nor endTime is sent, the recent 7-day data will be returned.
-        startTime set as endTime - 7 days by default, endTime set as current time by default.
 
         Returns
         -------

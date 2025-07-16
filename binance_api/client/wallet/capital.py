@@ -66,6 +66,8 @@ class Capital(Binance):
         """
         Submit a withdraw request.
 
+        If network is not sent, the default network of the coin is return.
+
         Parameters
         ----------
         coin : str
@@ -81,18 +83,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as 'withdrawOrderId', 'addressTag', 'network', etc.
-
-        API Notes
-        ---------
-        If network not send, return with default network of the coin.
-        You can get network and isDefault in networkList of a coin in the response of Get /sapi/v1/capital/config/getall (HMAC SHA256).
-
-        Additional parameters:
-        network: The network of the coin.
-        withdrawOrderId: A unique id among withdrawals. Automatically generated if not sent.
-        addressTag: Secondary address identifier for coins like XRP,XMR etc.
-        name: Description of the address. Address book cap is 200, space in name should be encoded into %20
+            Additional parameters, such as "withdrawOrderId", "addressTag", "network", "name", etc.
 
         Returns
         -------
@@ -120,6 +111,12 @@ class Capital(Binance):
         """
         Fetch withdraw history.
 
+        - The default startTime and endTime to make sure that time interval is within 0-90 days.
+        - If both startTime and endTimeare sent, time between startTimeand endTimemust be less than 90 days.
+        - If withdrawOrderId is sent, time between startTime and endTime must be less than 7 days.
+        - If withdrawOrderId is sent, startTime and endTime are not sent, will return last 7 days records by default.
+        - The maximum support idList number is 45.
+
         Parameters
         ----------
         coin : str
@@ -132,20 +129,6 @@ class Capital(Binance):
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
             Additional parameters, such as 'idList', 'startTime', 'endTime'.
-
-        API Notes
-        ---------
-        Network may not be in the response for old withdraw.
-        Please notice the default startTime and endTime to make sure that time interval is within 0-90 days.
-        If both startTime and endTimeare sent, time between startTimeand endTimemust be less than 90 days.
-        If withdrawOrderId is sent, time between startTime and endTime must be less than 7 days.
-        If withdrawOrderId is sent, startTime and endTime are not sent, will return last 7 days records by default.
-        Maximum support idList number is 45.
-
-        Additional parameters:
-        idList: id list returned in the response of POST /sapi/v1/capital/withdraw/apply, separated by ",".
-        startTime: The start time to fetch orders from.
-        endTime: The end time to fetch orders until.
 
         Returns
         -------
@@ -218,6 +201,9 @@ class Capital(Binance):
         """
         Fetch deposit history.
 
+        - Please notice the default startTime and endTime to make sure that time interval is within 0-90 days.
+        - If both startTime and endTime are sent, time between startTime and endTime must be less than 90 days.
+
         Parameters
         ----------
         status : int, optional
@@ -229,19 +215,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as 'coin', 'startTime', 'endTime', etc.
-
-        API Notes
-        ---------
-        Please notice the default startTime and endTime to make sure that time interval is within 0-90 days.
-        If both startTime and endTime are sent, time between startTime and endTime must be less than 90 days.
-
-        Additional parameters:
-        coin: The coin for which to fetch the deposit history.
-        includeSource: Whether to include the source of the deposit.
-        startTime: The start time to fetch deposits from.
-        endTime: The end time to fetch deposits until.
-        txid: The transaction ID of the deposit.
+            Additional parameters, such as "coin", "includeSource", "startTime", "startTime", "txid", etc.
 
         Returns
         -------
@@ -272,6 +246,9 @@ class Capital(Binance):
 
         This method retrieves the deposit address for a specified coin, optionally including the network and amount details.
 
+        - If network is not sent, the default network of the coin will be used.
+        - The amount needs to be sent if using the "LIGHTNING" network.
+
         Parameters
         ----------
         coin : str
@@ -279,17 +256,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as 'network' and 'amount'.
-
-        API Notes
-        ---------
-        If network is not sent, the default network of the coin will be used.
-        You can get network and isDefault in networkList in the response of Get /sapi/v1/capital/config/getall (HMAC SHA256).
-        Amount needs to be sent if using the LIGHTNING network.
-
-        Additional parameters:
-        network: The network of the coin.
-        amount: The amount to be deposited.
+            Additional parameters, such as "network" and "network".
 
         Returns
         -------
@@ -346,7 +313,8 @@ class Capital(Binance):
         """
         Apply deposit credit for expired address (One click arrival).
 
-        This method allows users to apply for deposit credit for an expired address using either a deposit ID or a transaction ID. Additional parameters can be provided as keyword arguments.
+        This method allows users to apply for deposit credit for an expired address using either a deposit ID or a transaction ID.
+        Additional parameters can be provided as keyword arguments. Either depositId or txId must be specified.
 
         Parameters
         ----------
@@ -355,15 +323,7 @@ class Capital(Binance):
         txId : str, optional
             The transaction ID for the expired address, by default None.
         **kwargs : dict, optional
-            Additional parameters, such as 'subAccountId', 'subUserId', etc.
-
-        API Notes
-        ---------
-        Either depositId or txId must be specified.
-
-        Additional parameters:
-        subAccountId: Sub-accountId of Cloud user.
-        subUserId: Sub-userId of parent user.
+            Additional parameters, such as "subAccountId", "subUserId", etc.
 
         Returns
         -------

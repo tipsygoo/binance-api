@@ -81,30 +81,28 @@ class Account(Binance):
         inst.signature()
 
         return inst.submit()
-    
+
     @classmethod
     def daily_snapshot(cls, snapshotType: str, startTime: Optional[int] = None, endTime: Optional[int] = None, limit: int = 7, recvWindow: int = 5000) -> tuple:
         """
         Get daily account snapshot.
 
+        This method retrieves a daily snapshot of the account for a specified type (e.g., SPOT, MARGIN, FUTURES).
+        The query time period must be less than 30 days and supports queries within the last month only.
+        If startTime and endTime are not provided, it returns records of the last 7 days by default.
+
         Parameters
         ----------
         snapshotType : str
-            The type of the snapshot to retrieve, eg. "SPOT", "MARGIN", "FUTURES"
+            The type of the snapshot to retrieve, e.g., "SPOT", "MARGIN", "FUTURES".
         startTime : int, optional
-            _description_, by default None
+            The start time for the snapshot query, in milliseconds since epoch. Default is None.
         endTime : int, optional
-            _description_, by default None
+            The end time for the snapshot query, in milliseconds since epoch. Default is None.
         limit : int, optional
-            The amount of days to retrieve, min 7 max 30 days. By default 7
+            The number of days to retrieve, minimum 7 and maximum 30. Default is 7.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        The query time period must be less then 30 days
-        Support query within the last one month only
-        If startTimeand endTime not sent, return records of the last 7 days by default
 
         Returns
         -------
@@ -127,16 +125,12 @@ class Account(Binance):
     @classmethod
     def disable_fast_withdraw_switch(cls, recvWindow: int = 5000) -> tuple:
         """
-        This request will disable fastwithdraw switch under your account.
+        This request will disable the fast withdraw switch for your account.
 
         Parameters
         ----------
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        You need to enable "trade" option for the api key which requests this endpoint.
 
         Returns
         -------
@@ -157,16 +151,14 @@ class Account(Binance):
         """
         This request will enable fastwithdraw switch under your account.
 
+        When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly.
+        There is no on-chain transaction, no transaction ID and no withdrawal fee.
+
         Parameters
         ----------
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        You need to enable "trade" option for the api key which requests this endpoint.
-        When Fast Withdraw Switch is on, transferring funds to a Binance account will be done instantly. There is no on-chain transaction, no transaction ID and no withdrawal fee.
-
+        
         Returns
         -------
         tuple
@@ -242,17 +234,12 @@ class Account(Binance):
         tuple
             The response from the Binance API containing the system status.
         
-        API Notes
-        ---------
-        status:
-            0: normal, 1: system maintenance
-        msg:
-            "normal", "system_maintenance"
-        
         Examples
         --------
         >>> Exchange.status()
         (200, {"status": 0, "msg": "normal"})
+        >>> Exchange.status()
+        (200, {"status": 1, "msg": "system_maintenance"})
         """
         inst = cls()
         inst.url = f'{inst._base_sapi}/system/status'

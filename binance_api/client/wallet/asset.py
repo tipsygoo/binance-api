@@ -137,23 +137,6 @@ class Asset(Binance):
         """
         Execute a universal transfer between accounts.
 
-        Parameters
-        ----------
-        transferType : str
-            The type of transfer to be executed.
-        asset : str
-            The ticker of the asset being transferred.
-        amount : str
-            The amount of funds to be transferred.
-        fromSymbol : str, optional
-            Must be sent when type are ISOLATEDMARGIN_MARGIN or ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
-        toSymbol : str, optional
-            Must be sent when type are MARGIN_ISOLATEDMARGIN or ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
-        recvWindow : int, optional
-            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
         Available transfer types:
             MAIN_UMFUTURE Spot account transfer to USDⓈ-M Futures account
             MAIN_CMFUTURE Spot account transfer to COIN-M Futures account
@@ -186,6 +169,21 @@ class Asset(Binance):
             OPTION_FUNDING Options account transfer to Funding account
             MAIN_PORTFOLIO_MARGIN Spot account transfer to Portfolio Margin account
             PORTFOLIO_MARGIN_MAIN Portfolio Margin account transfer to Spot account
+
+        Parameters
+        ----------
+        transferType : str
+            The type of transfer to be executed.
+        asset : str
+            The ticker of the asset being transferred.
+        amount : str
+            The amount of funds to be transferred.
+        fromSymbol : str, optional
+            Must be sent when type are ISOLATEDMARGIN_MARGIN or ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
+        toSymbol : str, optional
+            Must be sent when type are MARGIN_ISOLATEDMARGIN or ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
+        recvWindow : int, optional
+            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
 
         Returns
         -------
@@ -212,29 +210,8 @@ class Asset(Binance):
         """
         Fetch the history of universal transfers between accounts.
 
-        Parameters
-        ----------
-        transferType : str
-            The type of transfer to be executed.
-        fromSymbol : str, optional
-            Must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
-        toSymbol : str, optional
-            Must be sent when type are MARGIN_ISOLATEDMARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
-        startTime : int, optional
-            The start time for the query, by default None.
-        endTime : int, optional
-            The end time for the query, by default None.
-        current : int, optional
-            The current page number, by default 1.
-        size : int, optional
-            The number of records per page, by default 10, maximum is 100.
-        recvWindow : int, optional
-            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        Support query within the last 6 months only
-        If startTimeand endTime not sent, return records of the last 7 days by default
+        Supported only for the last 6 months only.
+        If startTime and endTime not sent, return records of the last 7 days by default.
 
         Available transfer types:
             MAIN_UMFUTURE Spot account transfer to USDⓈ-M Futures account
@@ -269,6 +246,25 @@ class Asset(Binance):
             MAIN_PORTFOLIO_MARGIN Spot account transfer to Portfolio Margin account
             PORTFOLIO_MARGIN_MAIN Portfolio Margin account transfer to Spot account
 
+        Parameters
+        ----------
+        transferType : str
+            The type of transfer to be executed.
+        fromSymbol : str, optional
+            Must be sent when type are ISOLATEDMARGIN_MARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
+        toSymbol : str, optional
+            Must be sent when type are MARGIN_ISOLATEDMARGIN and ISOLATEDMARGIN_ISOLATEDMARGIN, by default None.
+        startTime : int, optional
+            The start time for the query, by default None.
+        endTime : int, optional
+            The end time for the query, by default None.
+        current : int, optional
+            The current page number, by default 1.
+        size : int, optional
+            The number of records per page, by default 10, maximum is 100.
+        recvWindow : int, optional
+            The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
+
         Returns
         -------
         tuple
@@ -293,7 +289,10 @@ class Asset(Binance):
     @classmethod # FIXME (400) Unfortunately, we are unable to provide services to users from our restricted countries (including IP addresses). VPN ESV #7 & #11
     def toggle_bnb_burn(cls, spotBNBBurn: Optional[bool] = None, interestBNBBurn: Optional[bool] = None, recvWindow: int = 5000) -> tuple:
         """
-        Toggle BNB Burn On Spot Trade And Margin Interest
+        Toggle BNB Burn On Spot Trade And Margin Interest.
+
+        Either spotBNBBurn or interestBNBBurn must be sent.
+        If both parameters are passed, they will be processed independently.
 
         Parameters
         ----------
@@ -303,11 +302,6 @@ class Asset(Binance):
             Determines whether to use BNB to pay for margin loan's interest, by default None.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        Either spotBNBBurn or interestBNBBurn must be sent.
-        If both parameters are passed, they will be processed independently.
 
         Returns
         -------
@@ -330,7 +324,7 @@ class Asset(Binance):
     @classmethod
     def available_dust(cls, accountType: str = "SPOT", recvWindow: int = 5000) -> tuple:
         """
-        Get assets that can be converted into BNB
+        Get assets that can be converted into BNB.
 
         Parameters
         ----------
@@ -361,7 +355,7 @@ class Asset(Binance):
         Parameters
         ----------
         asset : str
-            The asset being converted, i.e. BTC,USDT.
+            The asset being converted, i.e. BTC, USDT.
         accountType : str, optional
             SPOT or MARGIN, by default "SPOT"
         recvWindow : int, optional
@@ -516,6 +510,8 @@ class Asset(Binance):
         """
         Retrieve the Cloud-Mining payment and refund history.
 
+        The response types are 248 (payment) and 249 (refund). The return status 'S' means SUCCESS.
+
         Parameters
         ----------
         startTime : int
@@ -534,10 +530,6 @@ class Asset(Binance):
             The number of records per page. Default is 10; maximum is 100.
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
-
-        API Notes
-        ---------
-        The response types are 248 (payment) and 249 (refund). The return status 'S' means SUCCESS.
 
         Returns
         -------

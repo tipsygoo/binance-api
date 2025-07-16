@@ -152,9 +152,9 @@ class SpotMarket(Binance):
         fromId : int, optional
             ID to get aggregate trades from.
         startTime : int, optional
-            Timestamp in ms to get aggregate trades from INCLUSIVE.
+            Timestamp in ms to get aggregate trades from, inclusive.
         endTime : int, optional
-            Timestamp in ms to get aggregate trades until INCLUSIVE.
+            Timestamp in ms to get aggregate trades until, inclusive.
         limit : int, optional
             The number of aggregate trades to retrieve. Default is 500; maximum is 1000.
 
@@ -185,6 +185,9 @@ class SpotMarket(Binance):
         """
         Retrieve kline/candlestick bars for a symbol. Klines are uniquely identified by their open time.
 
+        If startTime and endTime are not sent, the most recent klines are returned.
+        startTime and endTime are always interpreted in UTC, regardless of timeZone.
+
         Parameters
         ----------
         symbol : str
@@ -192,32 +195,13 @@ class SpotMarket(Binance):
         interval : str
             The interval for the kline/candlestick bars.
         startTime : int, optional
-            Timestamp in ms to get klines from INCLUSIVE.
+            Timestamp in ms to get klines from, inclusive.
         endTime : int, optional
-            Timestamp in ms to get klines until INCLUSIVE.
+            Timestamp in ms to get klines until, inclusive.
         timeZone : str, optional
             Default: 0 (UTC). If provided, kline intervals are interpreted in that timezone instead of UTC.
         limit : int, optional
             The number of klines to retrieve. Default is 500; maximum is 1000.
-
-        API Notes
-        ---------
-        If startTime and endTime are not sent, the most recent klines are returned.
-        Supported values for timeZone:
-        Hours and minutes (e.g. -1:00, 05:45)
-        Only hours (e.g. 0, 8, 4)
-        Accepted range is strictly [-12:00 to +14:00] inclusive.
-        Note that startTime and endTime are always interpreted in UTC, regardless of timeZone.
-
-        Supported kline intervals (case-sensitive):
-
-        Interval	interval value
-        seconds	1s
-        minutes	1m, 3m, 5m, 15m, 30m
-        hours	1h, 2h, 4h, 6h, 8h, 12h
-        days	1d, 3d
-        weeks	1w
-        months	1M
 
         Returns
         -------
@@ -255,9 +239,9 @@ class SpotMarket(Binance):
         interval : str
             The interval for the kline/candlestick bars.
         startTime : int, optional
-            Timestamp in ms to get klines from INCLUSIVE.
+            Timestamp in ms to get klines from, inclusive.
         endTime : int, optional
-            Timestamp in ms to get klines until INCLUSIVE.
+            Timestamp in ms to get klines until, inclusive.
         timeZone : str, optional
             Default: 0 (UTC). If provided, kline intervals are interpreted in that timezone instead of UTC.
         limit : int, optional
