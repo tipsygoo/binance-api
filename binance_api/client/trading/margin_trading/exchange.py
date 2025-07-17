@@ -101,7 +101,7 @@ class MarginExchange(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the query, such as 'startTime' and 'endTime'.
+            Additional parameters for the query, such as "startTime" and "endTime".
 
         Returns
         -------

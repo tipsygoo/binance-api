@@ -128,7 +128,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as 'idList', 'startTime', 'endTime'.
+            Additional parameters, such as "idList", "startTime", "endTime" and "withdrawOrderId".
 
         Returns
         -------
