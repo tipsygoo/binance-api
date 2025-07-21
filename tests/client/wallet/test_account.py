@@ -7,30 +7,6 @@ from binance_api.client.wallet.account import Account
 class TestAccount:
     """Test suite for the Account class in the wallet module."""
 
-    def setup_method(self):
-        """Set up test fixtures before each test method."""
-        # Mock environment variables
-        self.mock_env = {
-            "BINANCE_API": "api/v3",
-            "BINANCE_SAPI": "sapi/v1",
-            "BINANCE_API_BASE_URL": "https://api.binance.com",
-            "BINANCE_PUBLIC_KEY": "test_public_key",
-            "BINANCE_SECRET_KEY": "test_secret_key",
-            "URL_CONNECT_TIMEOUT": "1",
-            "URL_READ_TIMEOUT": "4"
-        }
-        
-        # Apply environment variable patches
-        for key, value in self.mock_env.items():
-            os.environ[key] = value
-
-    def teardown_method(self):
-        """Clean up after each test method."""
-        # Remove test environment variables
-        for key in self.mock_env.keys():
-            if key in os.environ:
-                del os.environ[key]
-
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
     def test_info_success(self, mock_timeout, mock_pool_manager):

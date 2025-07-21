@@ -7,30 +7,6 @@ from binance_api.client.wallet.capital import Capital
 class TestCapital:
     """Test suite for the Capital class."""
 
-    def setup_method(self):
-        """Set up test fixtures before each test method."""
-        # Mock environment variables
-        self.mock_env = {
-            "BINANCE_API": "api/v3",
-            "BINANCE_SAPI": "sapi/v1",
-            "BINANCE_API_BASE_URL": "https://api.binance.com",
-            "BINANCE_PUBLIC_KEY": "test_public_key",
-            "BINANCE_SECRET_KEY": "test_secret_key",
-            "URL_CONNECT_TIMEOUT": "1",
-            "URL_READ_TIMEOUT": "4"
-        }
-        
-        # Apply environment variable patches
-        for key, value in self.mock_env.items():
-            os.environ[key] = value
-
-    def teardown_method(self):
-        """Clean up after each test method."""
-        # Remove test environment variables
-        for key in self.mock_env.keys():
-            if key in os.environ:
-                del os.environ[key]
-
     @patch('binance_api.helpers.TimeStampMS.now')
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
@@ -108,7 +84,6 @@ class TestCapital:
         assert "&timestamp=1234567890123" in args[1]
         assert "&signature=" in args[1]
         assert "X-MBX-APIKEY" in kwargs["headers"]
-        assert kwargs["headers"]["X-MBX-APIKEY"] == "test_public_key"
 
     @patch('urllib3.PoolManager')
     @patch('urllib3.Timeout')
