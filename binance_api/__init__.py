@@ -20,3 +20,5 @@ from .client.trading.margin_trading.trading import MarginTrading
 from .client.wallet.account import Account
 from .client.wallet.asset import Asset
 from .client.wallet.capital import Capital
+
+from .mock_client.trading.spot_trading.mock_trading import MockSpotTrading
