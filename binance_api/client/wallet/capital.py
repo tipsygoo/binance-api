@@ -83,7 +83,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as "withdrawOrderId", "addressTag", "network", "name", etc.
+            Additional parameters passed to the API (e.g., "withdrawOrderId", "addressTag", "network", "name", etc.).
 
         Returns
         -------
@@ -128,7 +128,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as "idList", "startTime", "endTime" and "withdrawOrderId".
+            Additional parameters passed to the API (e.g., "idList", "startTime", "endTime", "withdrawOrderId", etc.).
 
         Returns
         -------
@@ -215,7 +215,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as "coin", "includeSource", "startTime", "startTime", "txid", etc.
+            Additional parameters passed to the API (e.g., "coin", "includeSource", "startTime", "startTime", "txid", etc.).
 
         Returns
         -------
@@ -256,7 +256,7 @@ class Capital(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters, such as "network" and "network".
+            Additional parameters passed to the API (e.g., "network", "amount", etc.).
 
         Returns
         -------
@@ -323,7 +323,7 @@ class Capital(Binance):
         txId : str, optional
             The transaction ID for the expired address, by default None.
         **kwargs : dict, optional
-            Additional parameters, such as "subAccountId", "subUserId", etc.
+            Additional parameters passed to the API (e.g., "subAccountId", "subUserId", etc.).
 
         Returns
         -------

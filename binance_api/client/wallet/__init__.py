@@ -1,6 +1,6 @@
 __doc__ = """
-binance_api.binance.wallet
-==========================
+binance_api.client.wallet
+=========================
 A submodule for Binance Wallet API integration.
 """
-# FIXME: Travel Rule endpoints not implemented.
+# TODO: Travel Rule endpoints not implemented.

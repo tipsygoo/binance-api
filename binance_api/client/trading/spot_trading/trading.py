@@ -81,7 +81,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "icebergQty", "stopPrice", "trailingDelta", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "stopPrice", "trailingDelta", "selfTradePreventionMode", etc.).
 
         Returns
         -------
@@ -151,7 +151,7 @@ class SpotTrading(Binance):
         computeCommissionRates : bool, optional
             Indicates if the commission rates for the order should be computed, by default False.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "icebergQty", "stopPrice", "trailingDelta", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "stopPrice", "trailingDelta", etc.).
 
         Returns
         -------
@@ -418,7 +418,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the new order, such as "icebergQty", "stopPrice", "trailingDelta", "selfTradePreventionMode", "cancelRestrictions", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "stopPrice", "trailingDelta", "selfTradePreventionMode", "cancelRestrictions", etc.).
 
         Returns
         -------
@@ -500,7 +500,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "aboveIcebergQty", "belowIcebergQty", "aboveTrailingDelta", "belowTrailingDelta", "newOrderRespType", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "aboveIcebergQty", "belowIcebergQty", "aboveTrailingDelta", "belowTrailingDelta", "newOrderRespType", "selfTradePreventionMode", etc.).
 
         Returns
         -------
@@ -592,7 +592,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "workingIcebergQty", "pendingIcebergQty", "pendingTrailingDelta", "newOrderRespType", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "workingIcebergQty", "pendingIcebergQty", "pendingTrailingDelta", "newOrderRespType", "selfTradePreventionMode", etc.).
 
         Returns
         -------
@@ -682,7 +682,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "workingIcebergQty", "pendingAboveIcebergQty", "pendingBelowIcebergQty", "pendingAbovePrice", "pendingBelowPrice","newOrderRespType", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "workingIcebergQty", "pendingAboveIcebergQty", "pendingBelowIcebergQty", "pendingAbovePrice", "pendingBelowPrice","newOrderRespType", "selfTradePreventionMode", etc.).
 
         Returns
         -------
@@ -923,7 +923,7 @@ class SpotTrading(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "icebergQty", "newClientOrderId", "newOrderRespType", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "newClientOrderId", "newOrderRespType", "selfTradePreventionMode", etc.).
 
         Returns
         -------
@@ -978,7 +978,7 @@ class SpotTrading(Binance):
         computeCommissionRates : bool, optional
             Indicates if the commission rates for the order should be computed, by default False.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "icebergQty", "newClientOrderId", "newOrderRespType", "selfTradePreventionMode", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "newClientOrderId", "newOrderRespType", "selfTradePreventionMode", etc.).
 
         Returns
         -------
