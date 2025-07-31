@@ -131,7 +131,7 @@ class MarginTrading(Binance): # TODO test EndPoints
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "icebergQty", "stopPrice", "trailingDelta", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.
+            Additional parameters passed to the API (e.g., "icebergQty", "stopPrice", "trailingDelta", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.).
 
         Returns
         -------
@@ -402,7 +402,7 @@ class MarginTrading(Binance): # TODO test EndPoints
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "limitIcebergQty", "stopIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.
+            Additional parameters passed to the API (e.g., "limitIcebergQty", "stopIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.).
 
         Returns
         -------
@@ -473,7 +473,7 @@ class MarginTrading(Binance): # TODO test EndPoints
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "workingIcebergQty", "pendingIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.
+            Additional parameters passed to the API (e.g., "workingIcebergQty", "pendingIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.).
         
         Returns
         -------
@@ -564,7 +564,7 @@ class MarginTrading(Binance): # TODO test EndPoints
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the order, such as "workingIcebergQty", "pendingIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.
+            Additional parameters passed to the API (e.g., "workingIcebergQty", "pendingIcebergQty", "newOrderRespType", "selfTradePreventionMode", "sideEffectType", etc.).
 
         Returns
         -------

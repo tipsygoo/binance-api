@@ -349,7 +349,7 @@ class MarginAccount(Binance):
         recvWindow : int, optional
             The number of milliseconds after timestamp the request is valid for. Default is 5000; maximum is 60000.
         **kwargs : dict, optional
-            Additional parameters for the query, such as "startTime", "endTime", and "fromId".
+            Additional parameters passed to the API (e.g., "startTime", "endTime", "fromId", etc.).
 
         Returns
         -------
