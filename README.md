@@ -1,4 +1,6 @@
-# binance_api
+**Note:** This project is deprecated and no longer maintained; it is kept here as a portfolio piece.
+
+# binance-api
 
 A lightweight Python 3.10+ wrapper for Binance API and WebSocket endpoints, including trading, margin trading, wallet, simple earn, staking, and algorithmic trading support.
 
